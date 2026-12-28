@@ -33,15 +33,27 @@ trace profile and rate from the paper. [Match](Match.lean) proves the
 norm estimates and the final comparison conditional on uniform decay
 and finite score accuracy.
 
+[Repair](Repair.lean) gives the linear correction with constant 17.
+[Splitting](Splitting.lean), [Targets](Targets.lean) and [Network](Network.lean)
+prove simultaneous rounding of the vertex targets and the tables. The
+formal argument uses a dimension bound on the fractional support to obtain
+a direction preserving both margins. [Rounding](Rounding.lean) proves
+the dense case. [Obstruction](Obstruction.lean) supplies the remaining
+baseline using a two-class weighted table and proves the full bound
+$0\le W_r(n)-A_r(n)/n\le 33/n$ for $r\ge 3$ and $n\ge 64$.
+
+[Midpoints](Midpoints.lean) proves the midpoint comparison conditional
+on pointwise accuracy of the profiles. The transition window contains
+at most one exceptional midpoint under those hypotheses.
+
 [Reduction](Reduction.lean) proves a conditional implication to the
-full statement. Its four explicit hypotheses still require proofs.
+full statement. RoundingBound is now proved. Three obligations remain.
 
 | Hypothesis | Required result |
 | --- | --- |
-| RoundingBound | Approximate nonrepresentable tables by simple graphs |
 | FixedParts | Improve the sampling error for each fixed part count |
 | GrowingParts | Bound the scaled sampling error uniformly for large part counts |
-| MomentBound | Relate the two matrix profiles to the difference of weighted thresholds |
+| MomentBound | Establish the matrix profile estimates used in the midpoint argument |
 
 Positive definiteness of the moment matrix also remains to be checked.
-A successful CI run does not establish these hypotheses.
+A successful CI run does not establish the outstanding hypotheses.

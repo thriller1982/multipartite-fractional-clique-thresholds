@@ -6,6 +6,13 @@ import Tables
 import Moments
 import Match
 import Reduction
+import Repair
+import Splitting
+import Targets
+import Network
+import Rounding
+import Midpoints
+import Obstruction
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -57,3 +64,33 @@ import Reduction
 #print axioms Multipartite.uniformOfSampling
 #print axioms Multipartite.scoreOfMoments
 #print axioms Multipartite.rateReduction
+#print axioms Multipartite.Correction.overlapBound
+#print axioms Multipartite.Correction.rowExact
+#print axioms Multipartite.Correction.colExact
+#print axioms Multipartite.Correction.entryBound
+#print axioms Multipartite.Correction.linearity
+#print axioms Multipartite.Correction.repair
+#print axioms Multipartite.endpoint
+#print axioms Multipartite.roundBox
+#print axioms Multipartite.twoFractional
+#print axioms Multipartite.activeCard
+#print axioms Multipartite.directionOfRank
+#print axioms Multipartite.binaryRounding
+#print axioms Multipartite.totalsDirection
+#print axioms Multipartite.roundTotals
+#print axioms Multipartite.mixWeights
+#print axioms Multipartite.weights_iff
+#print axioms Multipartite.netRecover
+#print axioms Multipartite.netDegrees
+#print axioms Multipartite.networkRounding
+#print axioms Multipartite.stableRepair
+#print axioms Multipartite.denseRounding
+#print axioms Multipartite.midpointCount
+#print axioms Multipartite.profileCost
+#print axioms Multipartite.stepSum
+#print axioms Multipartite.midpointComparison
+#print axioms Multipartite.sharpOnGrid
+#print axioms Multipartite.momentOfProfile
+#print axioms Multipartite.witnessBad
+#print axioms Multipartite.baseline
+#print axioms Multipartite.rounding
