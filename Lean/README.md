@@ -176,6 +176,12 @@ weighted norm estimate. This allows the perturbation itself to
 control row deviations via [LowerLink](LowerLink.lean) and
 [ConditionalLink](ConditionalLink.lean).
 
+[Coarse](Coarse.lean) gives a finite energy increment argument for
+the coarse partition. [WeakTiles](WeakTiles.lean) bounds the number
+of additional cuts needed for rectangle tests. [Counting](Counting.lean)
+controls word products under this refinement. [SoftTiles](SoftTiles.lean)
+bounds the pairing loss from aggregating prices by exponential averages.
+
 ## Remaining proof obligation
 
 Multipartite.Sample.Sampling.mainOfFamilies derives the full statement

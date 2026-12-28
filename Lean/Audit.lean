@@ -108,6 +108,16 @@ import LowerLink
 import ConditionalLink
 import UniformRows
 import BoundedPrices
+import SoftPrice
+import Cells
+import TileEnergy
+import EnergySum
+import CutControl
+import WeakTiles
+import WordProduct
+import Counting
+import SoftTiles
+import Coarse
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -600,3 +610,54 @@ import BoundedPrices
 #print axioms Multipartite.Formula.priceLower
 #print axioms Multipartite.Formula.priceUpper
 #print axioms Multipartite.Formula.boundedPrices
+#print axioms Multipartite.Sample.Sampling.expMeanPos
+#print axioms Multipartite.Sample.Sampling.softExp
+#print axioms Multipartite.Sample.Sampling.softBound
+#print axioms Multipartite.Sample.Sampling.softLoss
+#print axioms Multipartite.Sample.Sampling.softWord
+#print axioms Multipartite.Sample.Sampling.sameRefl
+#print axioms Multipartite.Sample.Sampling.sameSymm
+#print axioms Multipartite.Sample.Sampling.sameTrans
+#print axioms Multipartite.Sample.Sampling.sameCell
+#print axioms Multipartite.Sample.Sampling.sameMean
+#print axioms Multipartite.Sample.Sampling.cellSum
+#print axioms Multipartite.Sample.Sampling.meanCells
+#print axioms Multipartite.Sample.Sampling.prodE
+#print axioms Multipartite.Sample.Sampling.tileEq
+#print axioms Multipartite.Sample.Sampling.tileSame
+#print axioms Multipartite.Sample.Sampling.tileAvg
+#print axioms Multipartite.Sample.Sampling.meanTile
+#print axioms Multipartite.Sample.Sampling.projectPair
+#print axioms Multipartite.Sample.Sampling.meanDifference
+#print axioms Multipartite.Sample.Sampling.linear₂
+#print axioms Multipartite.Sample.Sampling.sub₂
+#print axioms Multipartite.Sample.Sampling.mul₂
+#print axioms Multipartite.Sample.Sampling.mono₂
+#print axioms Multipartite.Sample.Sampling.const₂
+#print axioms Multipartite.Sample.Sampling.tileRefines
+#print axioms Multipartite.Sample.Sampling.energyDiff
+#print axioms Multipartite.Sample.Sampling.energyMono
+#print axioms Multipartite.Sample.Sampling.tileRange
+#print axioms Multipartite.Sample.Sampling.powerBounds
+#print axioms Multipartite.Sample.Sampling.variation
+#print axioms Multipartite.Sample.Sampling.stabilize
+#print axioms Multipartite.Sample.Sampling.flagRange
+#print axioms Multipartite.Sample.Sampling.rectConst
+#print axioms Multipartite.Sample.Sampling.squareAvg
+#print axioms Multipartite.Sample.Sampling.rectMove
+#print axioms Multipartite.Sample.Sampling.replaceFlag
+#print axioms Multipartite.Sample.Sampling.testBound
+#print axioms Multipartite.Sample.Sampling.weakTiles
+#print axioms Multipartite.Sample.Sampling.notBoth
+#print axioms Multipartite.Sample.Sampling.insensitive
+#print axioms Multipartite.Sample.Sampling.splitProduct
+#print axioms Multipartite.Sample.Sampling.twoCoordinates
+#print axioms Multipartite.Sample.Sampling.changeVolume
+#print axioms Multipartite.Sample.Sampling.countTiles
+#print axioms Multipartite.Sample.Sampling.volumeBound
+#print axioms Multipartite.Sample.Sampling.volumeControl
+#print axioms Multipartite.Sample.Sampling.tiledCharge
+#print axioms Multipartite.Sample.Sampling.tiledCost
+#print axioms Multipartite.Sample.Sampling.tracksBound
+#print axioms Multipartite.Sample.Sampling.coarseExists
+#print axioms Multipartite.Sample.Sampling.supplies
