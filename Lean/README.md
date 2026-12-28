@@ -118,6 +118,16 @@ inclusion, including equality at the weighted threshold. The upper
 moment ratio then follows from a polynomial maximum estimate on the
 simplex, which remains to be proved.
 
+[Anchors](Anchors.lean) and [TargetsJ](TargetsJ.lean) construct a
+signed realization on the coordinate set J. [Cone](Cone.lean),
+[Trim](Trim.lean), [ZeroTable](ZeroTable.lean) and [Tight](Tight.lean)
+produce a separating functional with a quantitative margin.
+[Evaluation](Evaluation.lean), [Amplified](Amplified.lean) and
+[Witness](Witness.lean) prove the lower geometric witness estimate.
+[PowersJ](PowersJ.lean) and [DegreesJ](DegreesJ.lean) verify that
+the powered witness belongs to the prescribed monomial family and
+give the exact degree bounds used in [MomentBound](MomentBound.lean).
+
 ## Remaining proof obligations
 
 The theorem Multipartite.Signs.twoRemaining is a conditional implication to the
@@ -126,7 +136,8 @@ full statement. RoundingBound and GrowingParts are proved. Two obligations remai
 | Hypothesis | Required result |
 | --- | --- |
 | Sample.Stratified | Produce samples via the limiting kernel and sampling argument |
-| Formula.RatioBounds | Compare the two square moments above and below the weighted threshold |
+| Formula.MaxMoment | Bound point evaluations on the simplex by the square moment times the sphere dimension bound |
 
+Formula.ratiosOfMax reduces both ratio estimates to Formula.MaxMoment.
 Formula.comparisonsOfRatios supplies the positivity hypotheses of Formula.Comparisons.
 A successful CI run does not establish the outstanding hypotheses.

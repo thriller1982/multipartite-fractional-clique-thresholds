@@ -55,6 +55,18 @@ import FiniteHull
 import Marginal
 import Prices
 import Cover
+import Anchors
+import TargetsJ
+import Cone
+import Trim
+import ZeroTable
+import Tight
+import Evaluation
+import Amplified
+import Witness
+import PowersJ
+import DegreesJ
+import MomentBound
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -350,3 +362,47 @@ import Cover
 #print axioms Multipartite.Formula.aboveW
 #print axioms Multipartite.Formula.cover
 #print axioms Multipartite.Formula.upperRatio
+#print axioms Multipartite.Formula.changesSub
+#print axioms Multipartite.Formula.changesStrict
+#print axioms Multipartite.Formula.zetaOnto
+#print axioms Multipartite.Formula.consistentRows
+#print axioms Multipartite.Formula.targetOne
+#print axioms Multipartite.Formula.targetTwo
+#print axioms Multipartite.Formula.zetaMask
+#print axioms Multipartite.Formula.zeroEntry
+#print axioms Multipartite.Formula.signedJ
+#print axioms Multipartite.Formula.coneDual
+#print axioms Multipartite.Formula.incidenceSum
+#print axioms Multipartite.Formula.wordSeparation
+#print axioms Multipartite.Formula.incidenceFixed
+#print axioms Multipartite.Formula.priceFixed
+#print axioms Multipartite.Formula.inc01
+#print axioms Multipartite.Formula.hit
+#print axioms Multipartite.Formula.trim
+#print axioms Multipartite.Formula.doubleCard
+#print axioms Multipartite.Formula.countBounds
+#print axioms Multipartite.Formula.zeroRegular
+#print axioms Multipartite.Formula.priceMass
+#print axioms Multipartite.Formula.priceZero
+#print axioms Multipartite.Formula.blendAvg
+#print axioms Multipartite.Formula.badAbove
+#print axioms Multipartite.Formula.tightPrice
+#print axioms Multipartite.Formula.evalWord
+#print axioms Multipartite.Formula.evalNone
+#print axioms Multipartite.Formula.marginalRow
+#print axioms Multipartite.Formula.evalSome
+#print axioms Multipartite.Formula.evalUniform
+#print axioms Multipartite.Formula.amplifyGap
+#print axioms Multipartite.Formula.complementAvg
+#print axioms Multipartite.Formula.affineBound
+#print axioms Multipartite.Formula.lowerWitness
+#print axioms Multipartite.Formula.powerForm
+#print axioms Multipartite.Formula.evalForm
+#print axioms Multipartite.Formula.evalMix
+#print axioms Multipartite.Formula.sumDegree
+#print axioms Multipartite.Formula.prodDegree
+#print axioms Multipartite.Formula.testDegree
+#print axioms Multipartite.Formula.affineDegree
+#print axioms Multipartite.Formula.projectDegree
+#print axioms Multipartite.Formula.flattenDegree
+#print axioms Multipartite.Formula.ratiosOfMax
