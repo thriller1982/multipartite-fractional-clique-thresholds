@@ -90,6 +90,11 @@ to zero uniformly in the part size. Thus **Signs.growing** proves the
 full GrowingParts estimate without hypotheses. This proof uses a different
 coefficient from the paper.
 
+[SquareRoot](SquareRoot.lean) gives the unconditional bound
+$\sqrt m E(m)\le 40960005$ for $m\ge64$. This is a big-O result.
+The two-sided comparison and additive error now depend only on the moment
+comparison. The little-o result depends only on the stratified sample.
+
 ## Remaining proof obligations
 
 The theorem Multipartite.Signs.twoRemaining is a conditional implication to the

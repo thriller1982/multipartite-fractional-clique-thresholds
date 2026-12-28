@@ -59,9 +59,9 @@ theorem uniformOfSampling (hround : RoundingBound) (hf : FixedParts) (hg : Growi
       (div_le_div_of_nonneg_right (show (1:ℝ) ≤ 33 by norm_num) hp.le)) hs.le
     linarith
 
-theorem scoreOfMoments (hround : RoundingBound) (hu : UniformRate) (hprofile : MomentBound) :
+theorem boundedScores (hround : RoundingBound) (hu : RootRate) (hprofile : MomentBound) :
     ScoreComparison := by
-  obtain ⟨L,hL,hb⟩ := rateBound hu
+  obtain ⟨L,hL,hb⟩ := hu
   refine ⟨L+79,by linarith,?_⟩
   intro m r hm hr hr'
   have hn : 64 ≤ m^2 := by nlinarith
@@ -89,6 +89,9 @@ theorem scoreOfMoments (hround : RoundingBound) (hu : UniformRate) (hprofile : M
   · rw [abs_of_nonpos (sub_nonpos.mpr h)] at ha
     have h6 := mul_le_mul_of_nonneg_left h hp.le
     exact abs_le.mpr ⟨by linarith,by linarith⟩
+
+theorem scoreOfMoments (hround : RoundingBound) (hu : UniformRate) (hprofile : MomentBound) :
+    ScoreComparison := boundedScores hround (rateBound hu) hprofile
 
 theorem rateReduction (hround : RoundingBound) (hf : FixedParts) (hg : GrowingParts)
     (hprofile : MomentBound) : MainResult := by

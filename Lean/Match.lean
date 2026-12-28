@@ -113,9 +113,11 @@ theorem rateBound (hu : UniformRate) :
   exact (mul_le_of_le_one_right (sqrt_nonneg _) h1).trans
     ((sqrt_le_sqrt (show (m:ℝ) ≤ N by exact_mod_cast h)).trans (by linarith))
 
-theorem matchScores (hu : UniformRate) (hf : ScoreComparison) : Comparison := by
+def RootRate : Prop := ∃ L : ℝ, 0 ≤ L ∧ ∀ m : ℕ, 64 ≤ m → √(m:ℝ)*E m ≤ L
+
+theorem matchBounded (hu : RootRate) (hf : ScoreComparison) : Comparison := by
   obtain ⟨K,hk,h⟩ := hf
-  obtain ⟨L,hl,hL⟩ := rateBound hu
+  obtain ⟨L,hl,hL⟩ := hu
   apply comparisonOfAdditive (show 0 ≤ 1+2*K+L by linarith)
   intro m hm
   have hm' : (64:ℝ) ≤ m := by exact_mod_cast hm
@@ -142,6 +144,9 @@ theorem matchScores (hu : UniformRate) (hf : ScoreComparison) : Comparison := by
       nlinarith [mul_le_mul_of_nonneg_left hs hk]
     rw [div_le_iff₀ hp,add_mul (E m),div_mul_cancel₀ _ hp.ne']; linarith
   exact abs_le.mpr ⟨by linarith,by linarith⟩
+
+theorem matchScores (hu : UniformRate) (hf : ScoreComparison) : Comparison :=
+  matchBounded (rateBound hu) hf
 
 theorem mainReduction (hu : UniformRate) (hf : ScoreComparison) : MainResult :=
   ⟨matchScores hu hf,hu,fun _ hm => errorLower (by omega)⟩

@@ -63,12 +63,11 @@ theorem denseTransfer {K η : ℝ} (hr : 3 ≤ r) (hm : 0 < m) (hn : 0 < n)
       mul_le_mul_of_nonneg_right hs h2.1]
   · exact fun i x j y hij => hdom i (f x) j (f y) hij
 
-theorem scaling {K : ℝ} (hr : 9 ≤ r) (hm : r ≤ m)
+theorem samplingBound {K : ℝ} (hr3 : 3 ≤ r) (hm : r ≤ m) (hhm : 64 ≤ m)
     (hK : 0 < K) (hh : Halves r K) :
     √(m:ℝ)*(threshold r-W r m) ≤ 8000*K := by
-  have hr3 : 3 ≤ r := by omega
   have hp : 0 < (m:ℝ) := by exact_mod_cast (show 0 < m by omega)
-  have hq : (9:ℝ) ≤ r := by exact_mod_cast hr
+  have hq : 0 < (r:ℝ) := by exact_mod_cast (show 0 < r by omega)
   have hs := sqrt_pos.mpr hp
   let η := 4*K/√(m:ℝ)
   have hη : 0 < η := by unfold η;positivity
@@ -77,7 +76,10 @@ theorem scaling {K : ℝ} (hr : 9 ≤ r) (hm : r ≤ m)
     by_cases h1 : W r m + 2000*η ≤ 1
     · have h2 : η ≤ 1/2000 := by linarith
       have h3 := paletteFloor hr3 hm
-      have h4 : 3/(r:ℝ) ≤ 1/3 := by rw [div_le_iff₀ (by linarith : 0 < (r:ℝ))];linarith
+      have h4 : 0.71 ≤ W r m := by
+        apply le_csSup (show BddAbove (values r m) from ⟨1,valuesBound _ _⟩)
+        exact Or.inr ⟨⟨by norm_num,by norm_num⟩,witness r m,fun _ _ _ _ _ _ => rfl,
+          fun i x j _ => (le_div_iff₀ hp).mpr (witnessRow hhm i x j),witnessBad hr3 hhm⟩
       have h5 : 1-6/(r:ℝ) ≤ W r m := by
         linarith [show 0 ≤ 3/(r:ℝ) by positivity,show 6/(r:ℝ) = 2*(3/(r:ℝ)) by ring]
       apply threshold_le hr3
@@ -110,9 +112,9 @@ theorem growingOfDiscrepancy (hd : Discrepancy) : GrowingParts := by
   intro ε he
   have hp : 0 < ε/8000 := by positivity
   obtain ⟨R,hR⟩ := eventually_atTop.1 (hd _ hp)
-  refine ⟨R+9,?_⟩
-  intro r m hr _ hm _
-  have hh := scaling (by omega : 9 ≤ r) hm hp (hR r (by omega))
+  refine ⟨R,?_⟩
+  intro r m hr hr3 hm hhm
+  have hh := samplingBound hr3 hm hhm hp (hR r (by omega))
   linarith
 
 theorem combine (hs : Sample.Stratified) (hd : Discrepancy) (hc : Formula.Comparisons) :

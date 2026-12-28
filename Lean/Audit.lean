@@ -39,6 +39,7 @@ import Partial
 import Choice
 import PairSigns
 import Discrepancy
+import SquareRoot
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -202,7 +203,7 @@ import Discrepancy
 #print axioms Multipartite.Transfer.sizesEq
 #print axioms Multipartite.Transfer.descend
 #print axioms Multipartite.Transfer.denseTransfer
-#print axioms Multipartite.Transfer.scaling
+#print axioms Multipartite.Transfer.samplingBound
 #print axioms Multipartite.Transfer.growingOfDiscrepancy
 #print axioms Multipartite.Transfer.combine
 #print axioms Multipartite.Signs.volumePos
@@ -233,3 +234,10 @@ import Discrepancy
 #print axioms Multipartite.Signs.discrepancy
 #print axioms Multipartite.Signs.growing
 #print axioms Multipartite.Signs.twoRemaining
+#print axioms Multipartite.matchBounded
+#print axioms Multipartite.boundedScores
+#print axioms Multipartite.allPartsSampling
+#print axioms Multipartite.squareRootBound
+#print axioms Multipartite.squareRootRate
+#print axioms Multipartite.compareOnly
+#print axioms Multipartite.uniformOnly
