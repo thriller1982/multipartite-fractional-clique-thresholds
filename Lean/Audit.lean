@@ -33,6 +33,12 @@ import Copies
 import ProjectBack
 import Halving
 import Transfer
+import Signs
+import Packing
+import Partial
+import Choice
+import PairSigns
+import Discrepancy
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -199,3 +205,31 @@ import Transfer
 #print axioms Multipartite.Transfer.scaling
 #print axioms Multipartite.Transfer.growingOfDiscrepancy
 #print axioms Multipartite.Transfer.combine
+#print axioms Multipartite.Signs.volumePos
+#print axioms Multipartite.Signs.mgf
+#print axioms Multipartite.Signs.encodeInj
+#print axioms Multipartite.Signs.encodeBound
+#print axioms Multipartite.Signs.close
+#print axioms Multipartite.Signs.charge
+#print axioms Multipartite.Signs.codeMean
+#print axioms Multipartite.Signs.geom
+#print axioms Multipartite.Signs.partition
+#print axioms Multipartite.Signs.packed
+#print axioms Multipartite.Signs.collision
+#print axioms Multipartite.Signs.rootPow
+#print axioms Multipartite.Signs.rootPos
+#print axioms Multipartite.Signs.rootNonneg
+#print axioms Multipartite.Signs.rootMul
+#print axioms Multipartite.Signs.parameters
+#print axioms Multipartite.Signs.partialSigns
+#print axioms Multipartite.Signs.decay
+#print axioms Multipartite.Signs.finish
+#print axioms Multipartite.Signs.signChoice
+#print axioms Multipartite.Signs.pairTotal
+#print axioms Multipartite.Signs.splitError
+#print axioms Multipartite.Signs.diffBound
+#print axioms Multipartite.Signs.dScale
+#print axioms Multipartite.Signs.halves
+#print axioms Multipartite.Signs.discrepancy
+#print axioms Multipartite.Signs.growing
+#print axioms Multipartite.Signs.twoRemaining

@@ -80,15 +80,24 @@ multiplicities. [Halving](Halving.lean) iterates the splits with a cumulative
 error bound. [Transfer](Transfer.lean) proves the growing-part estimate
 assuming a simultaneous split with vanishing normalized discrepancy.
 
+[Signs](Signs.lean) and [Packing](Packing.lean) use exponential weights
+on rounded row sums to find two sign vectors at Hamming distance greater
+than a quarter of the dimension. [Partial](Partial.lean) and
+[Choice](Choice.lean) iterate this estimate. [PairSigns](PairSigns.lean)
+turns the signs into equal complementary halves. [Discrepancy](Discrepancy.lean)
+proves the split estimate with coefficient $2560(288/r)^{1/8}$, tending
+to zero uniformly in the part size. Thus **Signs.growing** proves the
+full GrowingParts estimate without hypotheses. This proof uses a different
+coefficient from the paper.
+
 ## Remaining proof obligations
 
-The theorem Multipartite.Transfer.combine is a conditional implication to the
-full statement. RoundingBound is now proved. Three obligations remain.
+The theorem Multipartite.Signs.twoRemaining is a conditional implication to the
+full statement. RoundingBound and GrowingParts are proved. Two obligations remain.
 
 | Hypothesis | Required result |
 | --- | --- |
 | Sample.Stratified | Produce samples via the limiting kernel and sampling argument |
-| Transfer.Discrepancy | Construct a simultaneous split for sparse deficits, uniformly in part size |
 | Formula.Comparisons | Prove positivity and comparison of the two polynomial square moments |
 
 Positive definiteness of the moment matrix also remains to be checked.
