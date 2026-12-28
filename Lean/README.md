@@ -19,6 +19,7 @@ From this directory run
 ```sh
 lake exe cache get
 lake build
+lake env lean -DwarningAsError=true Semantics.lean
 lake env lean -DwarningAsError=true Audit.lean > audit.log
 python3 audit.py audit.log
 ```
@@ -138,9 +139,21 @@ the dimension estimate and the rotated polynomial expansion.
 [Maximum](Maximum.lean) proves the simplex maximum inequality, both
 moment ratios and the unconditional comparison with the explicit rate.
 
+
+[DrawMean](DrawMean.lean) proves the variance identity for independent
+choices in different strata. [Cloud](Cloud.lean) checks the expected
+pairing and the row variance. [RowBound](RowBound.lean) proves the
+mean error estimate and chooses a simultaneous draw. The finite argument
+in [Families](Families.lean) derives Sample.Stratified from a supply
+of balanced finite populations with arbitrarily small within-stratum
+mean square variation.
+
 ## Remaining proof obligation
 
-Multipartite.lastStep derives the full statement from Sample.Stratified.
-Constructing the samples for fixed part count remains open in this
-formalization. CI checks this conditional implication separately from
-the unconditional comparison, lower bound and growing-parts estimate.
+Multipartite.Sample.Sampling.mainOfFamilies derives the full statement
+from Sample.Sampling.Families. For fixed part count the existence of
+these populations with uniformly bounded dual prices and the required
+negative pairing has not been proved here. The direct route via
+Sample.Stratified also remains available. The little-o assertion is
+conditional. The comparison, additive error, lower bound and growing-parts
+estimate are unconditional.

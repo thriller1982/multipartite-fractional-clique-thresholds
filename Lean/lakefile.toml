@@ -1,6 +1,6 @@
 name = "multipartite-approximation"
 version = "0.1.0"
-defaultTargets = ["Threshold", "Gap", "Tail", "Tables", "Moments", "Match", "Reduction", "Repair", "Splitting", "Targets", "Network", "Rounding", "Midpoints", "Obstruction", "Chain", "Scale", "Profile", "Palette", "Boundary", "Gram", "Dimension", "Quadratic", "Mean", "Shrink", "Separation", "Strata", "DenseSample", "Closest", "PushMass", "Glue", "Copies", "ProjectBack", "Halving", "Transfer", "Signs", "Packing", "Partial", "Choice", "PairSigns", "Discrepancy", "SquareRoot", "Urn", "Positive", "StrictMoment", "Fibers", "Formal", "Definite", "Interior", "Flatten", "Projection", "Blocks", "PairProjection", "FiniteHull", "Marginal", "Prices", "Cover", "Anchors", "TargetsJ", "Cone", "Trim", "ZeroTable", "Tight", "Evaluation", "Amplified", "Witness", "PowersJ", "DegreesJ", "MomentBound", "SphereMean", "Coefficients", "SphereMoments", "Orthogonal", "Frame", "Features", "Substitute", "Maximum"]
+defaultTargets = ["Threshold", "Gap", "Tail", "Tables", "Moments", "Match", "Reduction", "Repair", "Splitting", "Targets", "Network", "Rounding", "Midpoints", "Obstruction", "Chain", "Scale", "Profile", "Palette", "Boundary", "Gram", "Dimension", "Quadratic", "Mean", "Shrink", "Separation", "Strata", "DenseSample", "Closest", "PushMass", "Glue", "Copies", "ProjectBack", "Halving", "Transfer", "Signs", "Packing", "Partial", "Choice", "PairSigns", "Discrepancy", "SquareRoot", "Urn", "Positive", "StrictMoment", "Fibers", "Formal", "Definite", "Interior", "Flatten", "Projection", "Blocks", "PairProjection", "FiniteHull", "Marginal", "Prices", "Cover", "Anchors", "TargetsJ", "Cone", "Trim", "ZeroTable", "Tight", "Evaluation", "Amplified", "Witness", "PowersJ", "DegreesJ", "MomentBound", "SphereMean", "Coefficients", "SphereMoments", "Orthogonal", "Frame", "Features", "Substitute", "Maximum", "DrawMean", "Cloud", "RowBound", "Families"]
 
 [[require]]
 name = "mathlib"
@@ -234,3 +234,15 @@ name = "Substitute"
 
 [[lean_lib]]
 name = "Maximum"
+
+[[lean_lib]]
+name = "DrawMean"
+
+[[lean_lib]]
+name = "Cloud"
+
+[[lean_lib]]
+name = "RowBound"
+
+[[lean_lib]]
+name = "Families"

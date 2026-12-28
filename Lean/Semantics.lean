@@ -1,6 +1,6 @@
 module
 import SquareRoot
-import Maximum
+import Families
 open Multipartite Filter
 open scoped Topology
 example : ∀ ε : ℝ, 0 < ε → ∃ R : ℕ, ∀ r m : ℕ, R < r → 3 ≤ r → r ≤ m → 64 ≤ m →
@@ -40,3 +40,18 @@ example (r n : ℕ) (hr : 3 ≤ r) (hn : r ≤ n) (z : Word r n → ℝ)
     (∀ a,0 ≤ y a) ∧ (∑ a,y a = 1) ∧ (∀ a,MvPolynomial.eval y (project a) = y a) := by
   obtain ⟨hp,hs⟩ := flattenSimplex hr (by omega : 0 < n) (z := z) ⟨hz,hm⟩
   exact ⟨hp,hs,congrFun (flatFixed hr z)⟩
+
+
+example : ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ m : ℕ,64 ≤ m →
+    let e := sSup {z : ℝ | ∃ r : ℕ,3 ≤ r ∧ z =
+      sInf {u : ℝ | Admissible r u} - (A r m : ℝ)/m}
+    let f := (1+(∑ r ∈ Finset.Icc 3 m,
+      (∑ j ∈ Finset.range m,let t := ((j:ℝ)+1/2)/m; (profile r (m^2) t-profile r m t)^2)^m)^(1/(m:ℝ)))/m
+    c*f ≤ e ∧ e ≤ C*f ∧ |e-f| ≤ C/m := comparison
+
+example (m : ℕ) (hm : 64 ≤ m) : 1/(m:ℝ) ≤ E m :=
+  errorLower (by omega)
+
+example (h : Sample.Sampling.Families) :
+    Tendsto (fun m : ℕ => Real.sqrt m * E m) atTop (nhds 0) :=
+  (Sample.Sampling.mainOfFamilies h).2.1

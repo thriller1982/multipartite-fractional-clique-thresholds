@@ -75,6 +75,10 @@ import Frame
 import Features
 import Substitute
 import Maximum
+import DrawMean
+import Cloud
+import RowBound
+import Families
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -456,3 +460,26 @@ import Maximum
 #print axioms Multipartite.Formula.momentRatios
 #print axioms Multipartite.comparison
 #print axioms Multipartite.lastStep
+#print axioms Multipartite.Sample.Sampling.constE
+#print axioms Multipartite.Sample.Sampling.sumE
+#print axioms Multipartite.Sample.Sampling.addE
+#print axioms Multipartite.Sample.Sampling.mulE
+#print axioms Multipartite.Sample.Sampling.commuteE
+#print axioms Multipartite.Sample.Sampling.monoE
+#print axioms Multipartite.Sample.Sampling.jensen
+#print axioms Multipartite.Sample.Sampling.existsLE
+#print axioms Multipartite.Sample.Sampling.replaceE
+#print axioms Multipartite.Sample.Sampling.pairE
+#print axioms Multipartite.Sample.Sampling.crossE
+#print axioms Multipartite.Sample.Sampling.oneRow
+#print axioms Multipartite.Sample.Sampling.variance
+#print axioms Multipartite.Sample.Sampling.Cloud.sameMean
+#print axioms Multipartite.Sample.Sampling.Cloud.expectedValue
+#print axioms Multipartite.Sample.Sampling.Cloud.centered
+#print axioms Multipartite.Sample.Sampling.Cloud.expectedSq
+#print axioms Multipartite.Sample.Sampling.Cloud.errorPos
+#print axioms Multipartite.Sample.Sampling.Cloud.rowBound
+#print axioms Multipartite.Sample.Sampling.Cloud.expectedError
+#print axioms Multipartite.Sample.Sampling.Cloud.chooseDraw
+#print axioms Multipartite.Sample.Sampling.stratifiedOfFamilies
+#print axioms Multipartite.Sample.Sampling.mainOfFamilies
