@@ -18,6 +18,9 @@ import Scale
 import Profile
 import Palette
 import Boundary
+import Gram
+import Dimension
+import Quadratic
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -119,3 +122,18 @@ import Boundary
 #print axioms Multipartite.assemble
 #print axioms Multipartite.diagonalBad
 #print axioms Multipartite.thresholdLower
+#print axioms Multipartite.Gram.remove
+#print axioms Multipartite.Gram.traceRank
+#print axioms Multipartite.Gram.tracePositive
+#print axioms Multipartite.Gram.strictPositive
+#print axioms Multipartite.Gram.determinant
+#print axioms Multipartite.Gram.inversePositive
+#print axioms Multipartite.Gram.traceUpper
+#print axioms Multipartite.Gram.traceLower
+#print axioms Multipartite.Formula.supportSize
+#print axioms Multipartite.Formula.twiceSupport
+#print axioms Multipartite.Formula.lowerChoose
+#print axioms Multipartite.Formula.monomialCount
+#print axioms Multipartite.Formula.momentExpand
+#print axioms Multipartite.Formula.quadratic
+#print axioms Multipartite.Formula.traceOfComparisons

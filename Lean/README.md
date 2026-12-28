@@ -58,6 +58,11 @@ This handles $\varepsilon r\ge 3\sqrt m$ in the growing part count estimate.
 [Boundary](Boundary.lean) proves $1-1/(r+1)\le\widehat\delta^*_{K_r}$
 by counting collisions in a weighted table with $r-1$ labels.
 
+[Gram](Gram.lean) proves trace comparison by rank-one elimination.
+[Dimension](Dimension.lean) bounds the number of monomials by Q.
+[Quadratic](Quadratic.lean) identifies the two quadratic forms with polynomial
+square moments and derives TraceBounds from Formula.Comparisons.
+
 ## Remaining proof obligations
 
 The theorem Multipartite.assemble is a conditional implication to the
@@ -67,7 +72,7 @@ full statement. RoundingBound is now proved. Three obligations remain.
 | --- | --- |
 | FixedParts | Improve the sampling error for each fixed part count |
 | MiddleParts | Bound the scaled sampling error uniformly for growing part counts with $\varepsilon r<3\sqrt m$ |
-| TraceBounds | Bound the trace of the inverse Gram matrix times H on both sides of the transition |
+| TraceBounds | Prove positivity and comparison of the two polynomial square moments |
 
 Positive definiteness of the moment matrix also remains to be checked.
 A successful CI run does not establish the outstanding hypotheses.
