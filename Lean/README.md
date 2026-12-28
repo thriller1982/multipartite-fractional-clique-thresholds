@@ -104,6 +104,14 @@ a nonzero coefficient vector yields a nonzero polynomial.
 $G_t$ and positive semidefiniteness of $H$. [Semantics](Semantics.lean)
 checks the types of unconditional results and conditional reductions in CI.
 
+[Interior](Interior.lean) proves $0 < p_{r,n}(t) < 1$.
+[Projection](Projection.lean), [Blocks](Blocks.lean) and
+[PairProjection](PairProjection.lean) verify self-adjointness, idempotence
+and preservation of mass for the projection in the paper. Together with
+[Flatten](Flatten.lean) they prove that the flattening map takes the
+simplex into the fixed points of the projection on the simplex and
+give its exact formula on those fixed points.
+
 ## Remaining proof obligations
 
 The theorem Multipartite.Signs.twoRemaining is a conditional implication to the

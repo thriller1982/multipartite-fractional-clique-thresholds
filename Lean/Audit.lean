@@ -46,6 +46,11 @@ import StrictMoment
 import Fibers
 import Formal
 import Definite
+import Interior
+import Flatten
+import Projection
+import Blocks
+import PairProjection
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -290,3 +295,39 @@ import Definite
 #print axioms Multipartite.Formula.unitG
 #print axioms Multipartite.Formula.positiveH
 #print axioms Multipartite.Formula.comparisonsOfRatios
+#print axioms Multipartite.Formula.avgConst
+#print axioms Multipartite.Formula.pairIdentity
+#print axioms Multipartite.Formula.projConst
+#print axioms Multipartite.Formula.flatCenter
+#print axioms Multipartite.Formula.monExists
+#print axioms Multipartite.Formula.someH
+#print axioms Multipartite.Formula.profileInterior
+#print axioms Multipartite.Formula.damp
+#print axioms Multipartite.Formula.flattenNonneg
+#print axioms Multipartite.Formula.flatEval
+#print axioms Multipartite.Formula.flatNonneg
+#print axioms Multipartite.Formula.residualBound
+#print axioms Multipartite.Formula.flatSimplex
+#print axioms Multipartite.Formula.blockSelf
+#print axioms Multipartite.Formula.blockEq
+#print axioms Multipartite.Formula.avEq
+#print axioms Multipartite.Formula.avFix
+#print axioms Multipartite.Formula.avSymm
+#print axioms Multipartite.Formula.projEq
+#print axioms Multipartite.Formula.projPairing
+#print axioms Multipartite.Formula.projSymm
+#print axioms Multipartite.Formula.projMass
+#print axioms Multipartite.Formula.avSupported
+#print axioms Multipartite.Formula.supportedMono
+#print axioms Multipartite.Formula.avInterSupport
+#print axioms Multipartite.Formula.avInter
+#print axioms Multipartite.Formula.sumPairs
+#print axioms Multipartite.Formula.avSplit
+#print axioms Multipartite.Formula.singlesEq
+#print axioms Multipartite.Formula.projFix
+#print axioms Multipartite.Formula.projIdempotent
+#print axioms Multipartite.Formula.projOrth
+#print axioms Multipartite.Formula.flattenSimplex
+#print axioms Multipartite.Formula.projMix
+#print axioms Multipartite.Formula.flatFixed
+#print axioms Multipartite.Formula.flatOnSection

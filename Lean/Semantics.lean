@@ -1,6 +1,6 @@
 module
 import SquareRoot
-import Definite
+import PairProjection
 open Multipartite Filter
 open scoped Topology
 example : ∀ ε : ℝ, 0 < ε → ∃ R : ℕ, ∀ r m : ℕ, R < r → 3 ≤ r → r ≤ m → 64 ≤ m →
@@ -29,3 +29,14 @@ example (r n : ℕ) (hr : 3 ≤ r) (hn : r ≤ n) (t : ℝ) :
 example (r n : ℕ) (hn : 0 < n) :
     ∀ x : Mon r n → ℝ, 0 ≤ x ⬝ᵥ (H r n) *ᵥ x :=
   positiveH r hn
+
+example (r n : ℕ) (hr : 3 ≤ r) (hn : r ≤ n) (t : ℝ) :
+    0 < profile r n t ∧ profile r n t < 1 :=
+  profileInterior hr (by omega) t
+
+example (r n : ℕ) (hr : 3 ≤ r) (hn : r ≤ n) (z : Word r n → ℝ)
+    (hz : ∀ a,0 ≤ z a) (hm : ∑ a,z a = 1) :
+    let y := fun a => MvPolynomial.eval z (flatten a)
+    (∀ a,0 ≤ y a) ∧ (∑ a,y a = 1) ∧ (∀ a,MvPolynomial.eval y (project a) = y a) := by
+  obtain ⟨hp,hs⟩ := flattenSimplex hr (by omega : 0 < n) (z := z) ⟨hz,hm⟩
+  exact ⟨hp,hs,congrFun (flatFixed hr z)⟩
