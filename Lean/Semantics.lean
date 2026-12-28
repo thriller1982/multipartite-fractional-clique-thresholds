@@ -2,6 +2,7 @@ module
 import SquareRoot
 import Families
 import WitnessSample
+import NegativeEdge
 open Multipartite Filter
 open scoped Topology
 example : ∀ ε : ℝ, 0 < ε → ∃ R : ℕ, ∀ r m : ℕ, R < r → 3 ≤ r → r ≤ m → 64 ≤ m →
@@ -69,3 +70,15 @@ example (r : ℕ) (hr : 3 ≤ r) (p t : ℝ)
       (∀ a : Word r n,0 ≤ ∑ q : Formula.Pair r,Y q (a q.val.1) (a q.val.2)) ∧
       Sample.value Y T = -t/(1+t) ∧ Sample.value (fun q x y => |Y q x y|) T ≤ 1 :=
   Formula.negativeSample hr hp hl ht
+
+open Formula in
+example (r n : ℕ) (hr : 3 ≤ r) (hn : 0 < n) (X : Table r n) (Y : Costs r n)
+    (hy : Sample.feasible (priceOf Y)) (p e : ℝ) (he : 0 < e) (he' : e < 1)
+    (hL : (r:ℝ)*(1-p) ≤ 1-e) (hf : ∀ i a j,i ≠ j → p ≤ avg X i a j)
+    (i a j b) (h : i ≠ j) :
+    -2*edgeCost Y i a j b ≤
+      ((r:ℝ)/n)*(2/e)*(loadRow X Y i a+loadRow X Y j b) +
+      (r:ℝ)^2*(((r:ℝ)/n)^2*(2/e)*expense X Y) := by
+  apply negativeEdge hr hn X Y _ he he' hL hf i a j b h
+  intro x
+  simpa [wordPrice,incidence,Fintype.sum_prod_type,mul_ite,ite_and,priceOf] using hy x

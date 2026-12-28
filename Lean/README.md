@@ -163,6 +163,12 @@ row balance. [WitnessSample](WitnessSample.lean) proves the exact
 negative pairing after perturbation and bounds the total weighted
 absolute cost by one. This estimate concerns a sum over edges.
 
+[PrefixCost](PrefixCost.lean) and [CheapWord](CheapWord.lean) prove
+a finite selection inequality with forbidden sets and pair penalties.
+[NegativeEdge](NegativeEdge.lean) applies it with two coordinates fixed.
+It bounds the negative part of an edge price in terms of the incident
+weighted absolute row sums and the global weighted absolute sum.
+
 ## Remaining proof obligation
 
 Multipartite.Sample.Sampling.mainOfFamilies derives the full statement

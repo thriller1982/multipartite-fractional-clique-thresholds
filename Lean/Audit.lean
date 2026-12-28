@@ -92,6 +92,17 @@ import NormalizedBoundary
 import RowTest
 import Perturb
 import WitnessSample
+import PrefixCost
+import OrderingCost
+import PartialCost
+import GreedyCost
+import CheapWord
+import DirectedPrice
+import BudgetRows
+import RiskBound
+import LinkChoice
+import Anchored
+import NegativeEdge
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -541,3 +552,34 @@ import WitnessSample
 #print axioms Multipartite.Formula.validPrice
 #print axioms Multipartite.Formula.valuePrice
 #print axioms Multipartite.Formula.negativeSample
+#print axioms Multipartite.Formula.prefixScoreBounds
+#print axioms Multipartite.Formula.prefixScoreLE
+#print axioms Multipartite.Formula.prefixTotal
+#print axioms Multipartite.Formula.prefixStart
+#print axioms Multipartite.Formula.chooseCheap
+#print axioms Multipartite.Formula.orderStep
+#print axioms Multipartite.Formula.orderStart
+#print axioms Multipartite.Formula.costStep
+#print axioms Multipartite.Formula.forbiddenCost
+#print axioms Multipartite.Formula.chargeBudget
+#print axioms Multipartite.Formula.spentAfter
+#print axioms Multipartite.Formula.validAfter
+#print axioms Multipartite.Formula.cheapWord
+#print axioms Multipartite.Formula.edgeSwap
+#print axioms Multipartite.Formula.directedSum
+#print axioms Multipartite.Formula.pieceErase
+#print axioms Multipartite.Formula.pieceUpdate
+#print axioms Multipartite.Formula.riskPos
+#print axioms Multipartite.Formula.riskSwap
+#print axioms Multipartite.Formula.riskSum
+#print axioms Multipartite.Formula.loadNonneg
+#print axioms Multipartite.Formula.loadSum
+#print axioms Multipartite.Formula.avoidMass
+#print axioms Multipartite.Formula.tollBound
+#print axioms Multipartite.Formula.tollCovers
+#print axioms Multipartite.Formula.tollDiagonal
+#print axioms Multipartite.Formula.avoidSwap
+#print axioms Multipartite.Formula.linkChoice
+#print axioms Multipartite.Formula.twoPinned
+#print axioms Multipartite.Formula.tollLoad
+#print axioms Multipartite.Formula.negativeEdge
