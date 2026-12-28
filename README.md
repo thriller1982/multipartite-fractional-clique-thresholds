@@ -2,7 +2,7 @@
 
 **[Qingyong Liu](https://orcid.org/0009-0005-9968-512X)** · Preprint v1.0.1 · 28 December 2026
 
-[Read the PDF](paper.pdf) · [LaTeX source](paper.tex) · [GitHub release](https://github.com/thriller1982/multipartite-fractional-clique-thresholds/releases/tag/v1.0.1) · [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25710772)
+[Read the PDF](paper.pdf) · [LaTeX source](paper.tex) · [GitHub release](https://github.com/thriller1982/multipartite-fractional-clique-thresholds/releases/tag/v1.0.1) · [Zenodo archive](https://doi.org/10.5281/zenodo.25716179)
 
 ## Main result
 
@@ -36,6 +36,6 @@ Equivalently, $0\le m\widehat{\delta}_{K_r}^{*}-A_r(m)\le C$ for all $r\ge 3$ an
 
 ## Citation
 
-Qingyong Liu (2026). *An algebraic rate for uniform approximation of multipartite fractional clique thresholds*. [Version 1.0.1](https://github.com/thriller1982/multipartite-fractional-clique-thresholds/releases/tag/v1.0.1).
+Qingyong Liu (2026). *An algebraic rate for uniform approximation of multipartite fractional clique thresholds*. Version 1.0.1. Zenodo. [doi:10.5281/zenodo.25716179](https://doi.org/10.5281/zenodo.25716179)
 
 This AI-assisted preprint has not been peer reviewed. It is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
