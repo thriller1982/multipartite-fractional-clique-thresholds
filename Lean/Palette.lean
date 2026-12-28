@@ -54,8 +54,8 @@ theorem paletteBound (hr : 3 ≤ r) (hm : 2 ≤ m) : m-(m/(r-1)+1) ≤ A r m := 
       (by simp [palette,Fin.ext_iff,Nat.mod_eq_of_lt (show 1 < r-1 by omega)])
     simp [hz] at h
 
-theorem paletteGap (hr : 3 ≤ r) (hm : r ≤ m) :
-    threshold r-W r m ≤ 3/(r:ℝ) := by
+theorem paletteFloor (hr : 3 ≤ r) (hm : r ≤ m) :
+    1-W r m ≤ 3/(r:ℝ) := by
   have h := paletteBound hr (show 2 ≤ m by omega)
   have h1 : m ≤ A r m + (m/(r-1)+1) := Nat.sub_le_iff_le_add.mp h
   have h2 := Nat.div_mul_le_self m (r-1)
@@ -69,7 +69,11 @@ theorem paletteGap (hr : 3 ≤ r) (hm : r ≤ m) :
     unfold ratio
     field_simp
     linarith
-  linarith [ratio_le_W r m,threshold_one hr]
+  linarith [ratio_le_W r m]
+
+theorem paletteGap (hr : 3 ≤ r) (hm : r ≤ m) :
+    threshold r-W r m ≤ 3/(r:ℝ) := by
+  linarith [paletteFloor hr hm,threshold_one hr]
 
 open Real
 

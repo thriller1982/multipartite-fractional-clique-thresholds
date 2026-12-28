@@ -26,6 +26,13 @@ import Shrink
 import Separation
 import Strata
 import DenseSample
+import Closest
+import PushMass
+import Glue
+import Copies
+import ProjectBack
+import Halving
+import Transfer
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -163,3 +170,32 @@ import DenseSample
 #print axioms Multipartite.Sample.densePair
 #print axioms Multipartite.Sample.denseRestore
 #print axioms Multipartite.Sample.denseOutcome
+#print axioms Multipartite.paletteFloor
+#print axioms Multipartite.Transfer.cap
+#print axioms Multipartite.Transfer.compactCandidates
+#print axioms Multipartite.Transfer.closest
+#print axioms Multipartite.Transfer.pairSum
+#print axioms Multipartite.Transfer.contract
+#print axioms Multipartite.Transfer.pushPos
+#print axioms Multipartite.Transfer.pushPair
+#print axioms Multipartite.Transfer.pushInjective
+#print axioms Multipartite.Transfer.pushMissing
+#print axioms Multipartite.Transfer.pairLinear
+#print axioms Multipartite.Transfer.branchInjective
+#print axioms Multipartite.Transfer.coin
+#print axioms Multipartite.Transfer.glue
+#print axioms Multipartite.Transfer.labelBound
+#print axioms Multipartite.Transfer.freqBound
+#print axioms Multipartite.Transfer.countSum
+#print axioms Multipartite.Transfer.pullAvg
+#print axioms Multipartite.Transfer.fiberSum
+#print axioms Multipartite.Transfer.fiberPair
+#print axioms Multipartite.Transfer.rescale
+#print axioms Multipartite.Transfer.projectBack
+#print axioms Multipartite.Transfer.budget
+#print axioms Multipartite.Transfer.sizesEq
+#print axioms Multipartite.Transfer.descend
+#print axioms Multipartite.Transfer.denseTransfer
+#print axioms Multipartite.Transfer.scaling
+#print axioms Multipartite.Transfer.growingOfDiscrepancy
+#print axioms Multipartite.Transfer.combine

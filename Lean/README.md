@@ -71,16 +71,25 @@ proves simultaneous restoration of the margins for dense samples with
 entry change bounded by $51\eta$ times the support table, followed by
 representability when the new minimum exceeds $W_r(m)$.
 
+[Closest](Closest.lean) replaces the separating-functional argument for
+large part counts with minimization of a relative error over a compact set
+of nonnegative clique weights. [PushMass](PushMass.lean) and [Glue](Glue.lean)
+prove exact pair counts for the projection and for complementary halves.
+[Copies](Copies.lean) and [ProjectBack](ProjectBack.lean) control uneven
+multiplicities. [Halving](Halving.lean) iterates the splits with a cumulative
+error bound. [Transfer](Transfer.lean) proves the growing-part estimate
+assuming a simultaneous split with vanishing normalized discrepancy.
+
 ## Remaining proof obligations
 
-The theorem Multipartite.assemble is a conditional implication to the
+The theorem Multipartite.Transfer.combine is a conditional implication to the
 full statement. RoundingBound is now proved. Three obligations remain.
 
 | Hypothesis | Required result |
 | --- | --- |
-| FixedParts | Produce Sample.Stratified via the limiting kernel and sampling argument |
-| MiddleParts | Bound the scaled sampling error uniformly for growing part counts with $\varepsilon r<3\sqrt m$ |
-| TraceBounds | Prove positivity and comparison of the two polynomial square moments |
+| Sample.Stratified | Produce samples via the limiting kernel and sampling argument |
+| Transfer.Discrepancy | Construct a simultaneous split for sparse deficits, uniformly in part size |
+| Formula.Comparisons | Prove positivity and comparison of the two polynomial square moments |
 
 Positive definiteness of the moment matrix also remains to be checked.
 A successful CI run does not establish the outstanding hypotheses.
