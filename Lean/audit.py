@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 import sys
 
-expected = set("""A_le le_A ratioBounds deflate inflateDegree A_inflate inflateRatio frequentBound admissible_iff ratio_le threshold_le threshold_one threshold_limsup threshold_tail gap_nonneg gap_le E_le scaledGap fixedConstant conjectureEquivalence conjectureRate complete_decomp A_strict colorDegree largeParts largeRatio tailUpper tailLower tailSupremum errorLower uniformUpper""".split())
+expected = set("""A_le le_A ratioBounds deflate inflateDegree A_inflate inflateRatio frequentBound admissible_iff ratio_le threshold_le threshold_one threshold_limsup threshold_tail gap_nonneg gap_le E_le scaledGap fixedConstant conjectureEquivalence conjectureRate complete_decomp A_strict colorDegree largeParts largeRatio tailUpper tailLower tailSupremum errorLower uniformUpper binary_iff binary_avg W_bounds ratio_le_W Formula.score_nonneg Formula.rate_lower Formula.gramSymm rootBound lowerScore upperScore comparisonOfAdditive uniform_eps rateBound matchScores mainReduction joinRanges uniformOfSampling scoreOfMoments rateReduction""".split())
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 log = Path(sys.argv[1]).read_text(encoding="utf-8")
 seen = set()

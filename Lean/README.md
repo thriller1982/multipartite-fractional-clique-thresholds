@@ -23,3 +23,25 @@ python3 audit.py audit.log
 ```
 
 The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+## Remaining proof obligations
+
+[Tables](Tables.lean) defines the weighted extremal function and proves
+the equivalence of representability and decomposition on binary tables.
+[Moments](Moments.lean) defines the polynomial maps, moments, matrices,
+trace profile and rate from the paper. [Match](Match.lean) proves the
+norm estimates and the final comparison conditional on uniform decay
+and finite score accuracy.
+
+[Reduction](Reduction.lean) proves a conditional implication to the
+full statement. Its four explicit hypotheses still require proofs.
+
+| Hypothesis | Required result |
+| --- | --- |
+| RoundingBound | Approximate nonrepresentable tables by simple graphs |
+| FixedParts | Improve the sampling error for each fixed part count |
+| GrowingParts | Bound the scaled sampling error uniformly for large part counts |
+| MomentBound | Relate the two matrix profiles to the difference of weighted thresholds |
+
+Positive definiteness of the moment matrix also remains to be checked.
+A successful CI run does not establish these hypotheses.
