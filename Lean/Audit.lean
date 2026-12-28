@@ -118,6 +118,16 @@ import WordProduct
 import Counting
 import SoftTiles
 import Coarse
+import Arrangement
+import Width
+import Channels
+import PlanWord
+import TilePopulation
+import PricePenalty
+import PriceMean
+import DrawSafe
+import Profiles
+import UniformLimit
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -661,3 +671,32 @@ import Coarse
 #print axioms Multipartite.Sample.Sampling.tracksBound
 #print axioms Multipartite.Sample.Sampling.coarseExists
 #print axioms Multipartite.Sample.Sampling.supplies
+#print axioms Multipartite.Sample.Sampling.layout
+#print axioms Multipartite.Sample.Sampling.planPair
+#print axioms Multipartite.Sample.Sampling.widthMean
+#print axioms Multipartite.Sample.Sampling.varianceCenter
+#print axioms Multipartite.Sample.Sampling.widthEnergy
+#print axioms Multipartite.Sample.Sampling.channelBlend
+#print axioms Multipartite.Sample.Sampling.tileCombo
+#print axioms Multipartite.Sample.Sampling.channelDiff
+#print axioms Multipartite.Sample.Sampling.planWord
+#print axioms Multipartite.Sample.Sampling.tileSym
+#print axioms Multipartite.Sample.Sampling.systemMean
+#print axioms Multipartite.Sample.Sampling.populationEnergy
+#print axioms Multipartite.Sample.Sampling.penNonneg
+#print axioms Multipartite.Sample.Sampling.penMean
+#print axioms Multipartite.Sample.Sampling.safeBounds
+#print axioms Multipartite.Sample.Sampling.meanSelected
+#print axioms Multipartite.Sample.Sampling.safeMean
+#print axioms Multipartite.Sample.Sampling.priceBudget
+#print axioms Multipartite.Sample.Sampling.chooseScale
+#print axioms Multipartite.Sample.Sampling.drawSafe
+#print axioms Multipartite.Sample.Sampling.scaledBound
+#print axioms Multipartite.Sample.Sampling.scaledValid
+#print axioms Multipartite.Sample.Sampling.scaledPairing
+#print axioms Multipartite.Sample.Sampling.zeroDraw
+#print axioms Multipartite.Sample.Sampling.smallWidth
+#print axioms Multipartite.Sample.Sampling.stratified
+#print axioms Multipartite.Sample.Sampling.fixed
+#print axioms Multipartite.uniformLimit
+#print axioms Multipartite.mainResult

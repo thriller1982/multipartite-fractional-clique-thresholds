@@ -1,8 +1,13 @@
-# Partial Lean verification of the approximation paper
+# Lean verification of the approximation paper
 
 This development uses Lean 4.37.0. CI checks the results listed in
-[Audit.lean](Audit.lean). The two-sided comparison and additive error are proved unconditionally
-in Multipartite.comparison. The little-o assertion remains pending.
+[Audit.lean](Audit.lean). The unconditional theorem
+[`Multipartite.mainResult`](UniformLimit.lean) proves the two-sided
+comparison, additive error bound, lower bound and uniform little-o
+limit in Theorem 1 of the [paper](../paper.pdf).
+[Semantics.lean](Semantics.lean) checks the conclusions together
+with the threshold, supremum and rate expanded. The proof uses
+finite arguments in several places where the paper takes limits.
 
 - [Threshold](Threshold.lean) defines the graph parameters, the
   asymptotic threshold via its epsilon condition, and both conjecture
@@ -94,7 +99,7 @@ coefficient from the paper.
 
 [SquareRoot](SquareRoot.lean) gives the unconditional bound
 $\sqrt m E(m)\le 40960005$ for $m\ge64$. This is a big-O result.
-The little-o result still depends on the stratified sample.
+The little-o estimate follows separately in [UniformLimit](UniformLimit.lean).
 
 [Urn](Urn.lean), [Positive](Positive.lean) and [StrictMoment](StrictMoment.lean)
 prove full support and positivity of the polynomial moment functional by
@@ -182,12 +187,15 @@ of additional cuts needed for rectangle tests. [Counting](Counting.lean)
 controls word products under this refinement. [SoftTiles](SoftTiles.lean)
 bounds the pairing loss from aggregating prices by exponential averages.
 
-## Remaining proof obligation
+[Arrangement](Arrangement.lean) orders labels by their coarse cells
+and cuts a replicated list into equally sized strata. [Width](Width.lean)
+bounds the error at cell boundaries. [PlanWord](PlanWord.lean) shows
+that averaging over independent draws recovers the original word law.
+[PricePenalty](PricePenalty.lean) restores all clique inequalities on
+each sample. [PriceMean](PriceMean.lean) bounds the cost of this repair.
 
-Multipartite.Sample.Sampling.mainOfFamilies derives the full statement
-from Sample.Sampling.Families. The missing step is to obtain
-arbitrarily small within-stratum variance while retaining balance,
-the uniform price bound and the negative pairing. The direct route via
-Sample.Stratified also remains available. The little-o assertion is
-conditional. The comparison, additive error, lower bound and growing-parts
-estimate are unconditional.
+[DrawSafe](DrawSafe.lean) chooses a sample controlling both cost and
+row errors. [UniformLimit](UniformLimit.lean) proves the stratified
+sample assertion directly, combines the fixed and growing cases and
+derives the main theorem. The separate sufficient condition
+`Sample.Sampling.Families` is unused in this deduction.

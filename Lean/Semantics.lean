@@ -1,6 +1,6 @@
 module
 import SquareRoot
-import Families
+import UniformLimit
 import WitnessSample
 import NegativeEdge
 import BoundedPrices
@@ -99,3 +99,18 @@ example (r : ℕ) (hr : 3 ≤ r) :
   obtain ⟨n,hn,A,hb⟩ := h p hp
   exact ⟨n,hn,A.X,A.Y,A.Z,A.regular,A.repr,A.pos,A.floor,validPrice A.valid,hb,
     A.bounded,balancedDirection A,A.contact,A.perturbs⟩
+
+-- All conclusions of the main theorem, with no assumptions on the samples or rates.
+open Formula in
+example :
+    let err := fun m : ℕ => sSup {z : ℝ | ∃ r : ℕ,3 ≤ r ∧ z =
+      sInf {u : ℝ | Admissible r u} - (A r m : ℝ)/m}
+    let rateAt := fun m : ℕ =>
+      (1+(∑ r ∈ Finset.Icc 3 m,
+        (∑ j ∈ Finset.range m,let t := ((j:ℝ)+1/2)/m; (profile r (m^2) t-profile r m t)^2)^m)^(1/(m:ℝ)))/m
+    (∃ c C : ℝ,0 < c ∧ 0 < C ∧ ∀ m : ℕ,64 ≤ m →
+      c*rateAt m ≤ err m ∧ err m ≤ C*rateAt m ∧ |err m-rateAt m| ≤ C/m ∧
+      1/(m:ℝ) ≤ err m) ∧
+    Tendsto (fun m : ℕ => Real.sqrt (m:ℝ)*err m) atTop (nhds 0) := by
+  obtain ⟨⟨c,C,hc,hC,h⟩,ht,hl⟩ := mainResult
+  exact ⟨⟨c,C,hc,hC,fun m hm => ⟨(h m hm).1,(h m hm).2.1,(h m hm).2.2,hl m hm⟩⟩,ht⟩

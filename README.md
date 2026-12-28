@@ -24,6 +24,12 @@ For $m\ge 64$, an explicit algebraic expression $f(m)$ satisfies $E(m)=\Theta(f(
 
 The formula uses polynomial moments on finite word spaces. The matrices can be very large. The proof of the uniform little-o bound combines compactness, stratified sampling and a correction of the sampled margins.
 
+## Lean verification
+
+[Lean 4.37.0 proof and build instructions](Lean/README.md) · [Main theorem](Lean/UniformLimit.lean) · [Statement checks](Lean/Semantics.lean)
+
+The Lean proof covers the main theorem, including the uniform little-o limit. It uses a finite partition and sampling argument for fixed part counts. The bounded gap conjecture remains open.
+
 ## Uniform bounded gap conjecture
 
 There is an absolute constant $C>0$ such that for all integers $r\ge 3$ and $n\ge m\ge 2$,
