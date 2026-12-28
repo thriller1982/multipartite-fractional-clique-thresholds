@@ -16,6 +16,7 @@ import Obstruction
 import Chain
 import Scale
 import Profile
+import Palette
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -110,3 +111,8 @@ import Profile
 #print axioms Multipartite.traceProfile
 #print axioms Multipartite.profileFromTrace
 #print axioms Multipartite.fromTrace
+#print axioms Multipartite.paletteDegree
+#print axioms Multipartite.paletteBound
+#print axioms Multipartite.paletteGap
+#print axioms Multipartite.growingOfMiddle
+#print axioms Multipartite.assemble

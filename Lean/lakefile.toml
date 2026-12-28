@@ -1,6 +1,6 @@
 name = "multipartite-approximation"
 version = "0.1.0"
-defaultTargets = ["Threshold", "Gap", "Tail", "Tables", "Moments", "Match", "Reduction", "Repair", "Splitting", "Targets", "Network", "Rounding", "Midpoints", "Obstruction", "Chain", "Scale", "Profile"]
+defaultTargets = ["Threshold", "Gap", "Tail", "Tables", "Moments", "Match", "Reduction", "Repair", "Splitting", "Targets", "Network", "Rounding", "Midpoints", "Obstruction", "Chain", "Scale", "Profile", "Palette"]
 
 [[require]]
 name = "mathlib"
@@ -57,3 +57,6 @@ name = "Scale"
 
 [[lean_lib]]
 name = "Profile"
+
+[[lean_lib]]
+name = "Palette"

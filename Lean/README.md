@@ -51,15 +51,19 @@ $W_r(n)\le\widehat\delta^*_{K_r}$ for positive $n$ and $r\ge3$.
 [Scale](Scale.lean) proves the binomial and exponential estimates.
 [Profile](Profile.lean) derives profile accuracy from trace bounds.
 
+[Palette](Palette.lean) uses $r-1$ colors to prove
+$\widehat\delta^*_{K_r}-W_r(m)\le 3/r$ for $3\le r\le m$.
+This handles $\varepsilon r\ge 3\sqrt m$ in the growing part count estimate.
+
 ## Remaining proof obligations
 
-The theorem Multipartite.fromTrace is a conditional implication to the
+The theorem Multipartite.assemble is a conditional implication to the
 full statement. RoundingBound is now proved. Three obligations remain.
 
 | Hypothesis | Required result |
 | --- | --- |
 | FixedParts | Improve the sampling error for each fixed part count |
-| GrowingParts | Bound the scaled sampling error uniformly for large part counts |
+| MiddleParts | Bound the scaled sampling error uniformly for growing part counts with $\varepsilon r<3\sqrt m$ |
 | TraceBounds | Bound the trace of the inverse Gram matrix times H on both sides of the transition |
 
 Positive definiteness of the moment matrix also remains to be checked.
