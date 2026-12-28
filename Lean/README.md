@@ -95,6 +95,15 @@ $\sqrt m E(m)\le 40960005$ for $m\ge64$. This is a big-O result.
 The two-sided comparison and additive error now depend only on the moment
 comparison. The little-o result depends only on the stratified sample.
 
+[Urn](Urn.lean), [Positive](Positive.lean) and [StrictMoment](StrictMoment.lean)
+prove full support and positivity of the polynomial moment functional by
+tilting monomials. [Fibers](Fibers.lean) and [Formal](Formal.lean) prove
+that the two-position fibers span the coordinates indexed by $J$ and that
+a nonzero coefficient vector yields a nonzero polynomial.
+[Definite](Definite.lean) proves strict positivity and invertibility of
+$G_t$ and positive semidefiniteness of $H$. [Semantics](Semantics.lean)
+checks the types of unconditional results and conditional reductions in CI.
+
 ## Remaining proof obligations
 
 The theorem Multipartite.Signs.twoRemaining is a conditional implication to the
@@ -103,7 +112,7 @@ full statement. RoundingBound and GrowingParts are proved. Two obligations remai
 | Hypothesis | Required result |
 | --- | --- |
 | Sample.Stratified | Produce samples via the limiting kernel and sampling argument |
-| Formula.Comparisons | Prove positivity and comparison of the two polynomial square moments |
+| Formula.RatioBounds | Compare the two square moments above and below the weighted threshold |
 
-Positive definiteness of the moment matrix also remains to be checked.
+Formula.comparisonsOfRatios supplies the positivity hypotheses of Formula.Comparisons.
 A successful CI run does not establish the outstanding hypotheses.

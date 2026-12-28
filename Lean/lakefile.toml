@@ -1,6 +1,6 @@
 name = "multipartite-approximation"
 version = "0.1.0"
-defaultTargets = ["Threshold", "Gap", "Tail", "Tables", "Moments", "Match", "Reduction", "Repair", "Splitting", "Targets", "Network", "Rounding", "Midpoints", "Obstruction", "Chain", "Scale", "Profile", "Palette", "Boundary", "Gram", "Dimension", "Quadratic", "Mean", "Shrink", "Separation", "Strata", "DenseSample", "Closest", "PushMass", "Glue", "Copies", "ProjectBack", "Halving", "Transfer", "Signs", "Packing", "Partial", "Choice", "PairSigns", "Discrepancy", "SquareRoot"]
+defaultTargets = ["Threshold", "Gap", "Tail", "Tables", "Moments", "Match", "Reduction", "Repair", "Splitting", "Targets", "Network", "Rounding", "Midpoints", "Obstruction", "Chain", "Scale", "Profile", "Palette", "Boundary", "Gram", "Dimension", "Quadratic", "Mean", "Shrink", "Separation", "Strata", "DenseSample", "Closest", "PushMass", "Glue", "Copies", "ProjectBack", "Halving", "Transfer", "Signs", "Packing", "Partial", "Choice", "PairSigns", "Discrepancy", "SquareRoot", "Urn", "Positive", "StrictMoment", "Fibers", "Formal", "Definite"]
 
 [[require]]
 name = "mathlib"
@@ -129,3 +129,21 @@ name = "Discrepancy"
 
 [[lean_lib]]
 name = "SquareRoot"
+
+[[lean_lib]]
+name = "Urn"
+
+[[lean_lib]]
+name = "Positive"
+
+[[lean_lib]]
+name = "StrictMoment"
+
+[[lean_lib]]
+name = "Fibers"
+
+[[lean_lib]]
+name = "Formal"
+
+[[lean_lib]]
+name = "Definite"

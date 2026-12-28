@@ -28,5 +28,6 @@ jobs:
         run: |
           set -euo pipefail
           lake env lean --version | grep -F "version 4.37.0,"
+          lake env lean -DwarningAsError=true Semantics.lean
           lake env lean -DwarningAsError=true Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
           python3 audit.py "$RUNNER_TEMP/axioms.txt"

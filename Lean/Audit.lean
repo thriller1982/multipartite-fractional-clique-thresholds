@@ -40,6 +40,12 @@ import Choice
 import PairSigns
 import Discrepancy
 import SquareRoot
+import Urn
+import Positive
+import StrictMoment
+import Fibers
+import Formal
+import Definite
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -241,3 +247,46 @@ import SquareRoot
 #print axioms Multipartite.squareRootRate
 #print axioms Multipartite.compareOnly
 #print axioms Multipartite.uniformOnly
+#print axioms Multipartite.Urn.mpos
+#print axioms Multipartite.Urn.cpos
+#print axioms Multipartite.Urn.monMoment
+#print axioms Multipartite.Urn.bsize
+#print axioms Multipartite.Urn.bmass
+#print axioms Multipartite.Urn.bcoeff
+#print axioms Multipartite.Urn.centerSum
+#print axioms Multipartite.Urn.centerBounds
+#print axioms Multipartite.Urn.tiltX
+#print axioms Multipartite.Urn.tiltAdd
+#print axioms Multipartite.Urn.tiltC
+#print axioms Multipartite.Urn.split
+#print axioms Multipartite.Urn.tiltZero
+#print axioms Multipartite.Urn.centerMove
+#print axioms Multipartite.Urn.descend
+#print axioms Multipartite.Urn.far
+#print axioms Multipartite.Urn.bounds
+#print axioms Multipartite.Urn.nonnegative
+#print axioms Multipartite.Urn.rangeMoment
+#print axioms Multipartite.Urn.simplexBound
+#print axioms Multipartite.Urn.centers
+#print axioms Multipartite.Urn.evalContinuous
+#print axioms Multipartite.Urn.strictMoment
+#print axioms Multipartite.Formula.fiberOf
+#print axioms Multipartite.Formula.fiberOrder
+#print axioms Multipartite.Formula.coordEval
+#print axioms Multipartite.Formula.coordsOnto
+#print axioms Multipartite.Formula.cardPair
+#print axioms Multipartite.Formula.cardLabel
+#print axioms Multipartite.Formula.cardWord
+#print axioms Multipartite.Formula.exponentInj
+#print axioms Multipartite.Formula.recover
+#print axioms Multipartite.Formula.formalEval
+#print axioms Multipartite.Formula.affineEval
+#print axioms Multipartite.Formula.scaleEval
+#print axioms Multipartite.Formula.affineNonzero
+#print axioms Multipartite.Formula.labelExists
+#print axioms Multipartite.Formula.gStrict
+#print axioms Multipartite.Formula.hPositive
+#print axioms Multipartite.Formula.strictG
+#print axioms Multipartite.Formula.unitG
+#print axioms Multipartite.Formula.positiveH
+#print axioms Multipartite.Formula.comparisonsOfRatios
