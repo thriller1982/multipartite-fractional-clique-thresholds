@@ -1,0 +1,1307 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.35in}
+\setlength{\oddsidemargin}{0.075in}
+\setlength{\evensidemargin}{0.075in}
+\setlength{\textheight}{8.94in}
+\setlength{\topmargin}{-0.42in}
+\setlength{\headheight}{12pt}
+\setlength{\headsep}{18pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\widehat{\delta}}
+\newcommand{\dr}{\widehat{\delta}_{K_r}^{*}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\aff}{aff}
+
+\title{An algebraic rate for uniform approximation of\\
+multipartite fractional clique thresholds}
+
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks,pdfauthor={Qingyong Liu},pdftitle={An algebraic rate for uniform approximation of multipartite fractional clique thresholds}]{hyperref}
+\author{Qingyong Liu\\[2pt]\small\href{https://orcid.org/0009-0005-9968-512X}{ORCID 0009-0005-9968-512X}}
+\date{\small Preprint v1.0.0 \quad 28 December 2026}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We give an explicit rate in terms of polynomial moments on finite word
+spaces. The formula uses rational arithmetic and a single nonnegative
+$m$th root. Its matrices are large, but their entries are specified by
+a double factorial identity. We prove two-sided bounds with absolute
+constants and an additive error estimate of order $1/m$. The argument
+uses polynomial norm comparison, exact correction of margins, and a
+discrepancy estimate for taking half of each part. A compactness and
+stratified sampling argument further gives $E(m)=o(m^{-1/2})$ uniformly
+in the number of parts.
+\end{abstract}
+
+\section{The rate}
+
+The rate will be a finite algebraic expression in $m$. Its main ingredient
+is a comparison of the second moments of the same monomials under two
+polynomial maps on simplices. We specify the expression before introducing
+the graph parameters.
+
+For integers $3\le r\le n$, write
+\[
+ \Omega=[n]^r,\qquad N=n^r,\qquad
+ D=\binom r2 n^2,\qquad R=(1+rn)D,\qquad k=N^6 .
+\]
+Here $[n]=\{1,\ldots,n\}$. Vectors with coordinates indexed by $\Omega$
+are column vectors. Write $u=N^{-1}\one$, and let $P_I$ be the linear map
+which replaces the entry at each word by the average over words agreeing
+with it on the coordinate set $I$. Put
+\[
+ P=\sum_{i<j}P_{\{i,j\}}-(r-2)\sum_i P_{\{i\}}
+       +\binom{r-1}{2}P_{\varnothing}.
+\]
+Define the polynomial map $F$ in $N$ variables by
+\begin{equation}\label{eq:flatten}
+ F(z)=u+(1-N^{-2})\big(1-\|z-Pz\|_2^2\big)^{N^4}(Pz-u).
+\end{equation}
+In \eqref{eq:flatten} the squared norm is the sum of the squares.
+
+Let $\cA$ be the list of $rn$ vectors uniform on the sets of words
+obtained by fixing one position and its letter. Let $\cB$ be the analogous
+list of $D$ vectors obtained by fixing two distinct positions and their
+letters. Each vector has total mass one. For $0\le t<1$ form the list
+$y_1,\ldots,y_R$ consisting of
+\[
+ b\quad(b\in\cB),\qquad
+ \frac{a-tb}{1-t}\quad(a\in\cA,\ b\in\cB).
+\]
+Set $Y_t(w)=\sum_{\nu=1}^R w_\nu y_\nu$.
+
+Let $J\subset\Omega$ be the words differing from $(1,\ldots,1)$ in at
+most two positions. Define a column of monomials by
+\[
+ v(x)=\left(\prod_{\omega\in J}x_\omega^{\alpha_\omega}\right)
+       _{\alpha\in\mathbb Z_{\ge0}^{J},\ \sum_\omega\alpha_\omega=k}.
+\]
+The ordering of the monomials is immaterial. For a polynomial in $b$
+variables define the linear operation $\cM_b$ by
+\begin{equation}\label{eq:moments}
+ \cM_b\left[\prod_{\nu=1}^b z_\nu^{e_\nu}\right]
+ =\frac{\prod_{\nu=1}^b(2e_\nu-1)!!}
+        {\prod_{\ell=0}^{\sum_\nu e_\nu-1}(b+2\ell)} .
+\end{equation}
+We use $(-1)!!=1$ and empty products equal to one. Apply this operation
+entrywise to define
+\[
+ H=\cM_N[v(F(z))v(F(z))^{\mathsf T}],\qquad
+ G_t=\cM_R[v(Y_t(w))v(Y_t(w))^{\mathsf T}].
+\]
+We will verify that $G_t$ is positive definite. Define
+\begin{equation}\label{eq:profile}
+ Q=\binom{2k+R}{R},\qquad T=\tr(G_t^{-1}H),\qquad
+ p_{r,n}(t)=\frac{T}{Q^3+T}.
+\end{equation}
+
+For $m\ge2$ let $t_j=(j+1/2)/m$ for $0\le j<m$. The answer is
+\begin{equation}\label{eq:rate}
+ \boxed{\displaystyle
+ f(m)=\frac{1+\big(\sum_{r=3}^m S_r(m)^m\big)^{1/m}}{m}},
+ \qquad
+ S_r(m)=\sum_{j=0}^{m-1}
+ \big(p_{r,m^2}(t_j)-p_{r,m}(t_j)\big)^2 .
+\end{equation}
+An empty sum is zero. Equations \eqref{eq:flatten}--\eqref{eq:rate}
+specify a positive algebraic number for each $m$. They use no thresholds,
+extremal functions, or searches over graphs. Every matrix entry is given
+by polynomial expansion and \eqref{eq:moments}, and the inverse in
+\eqref{eq:profile} can be written using determinants. Thus the expression
+requires no optimization or feasibility test. Its cost in arithmetic
+operations is very large.
+
+\subsection*{Statement of the result}
+
+In a balanced simple $r$-partite graph with $n$ vertices in each specified part,
+write $\dd(G)$ for the least degree from a vertex into any other part.
+Divisibility means that the degrees from each vertex into the other parts
+are all equal. A fractional $K_r$-decomposition gives nonnegative weights
+to transversal cliques so that every edge receives weight one.
+
+Let $\dr$ be the infimum of $c\in[0,1]$ such that, for each $\varepsilon>0$
+and all sufficiently large $n$, divisibility and
+$\dd(G)\ge(c+\varepsilon)n$ imply such a decomposition. Let $A_r(n)$
+be the largest minimum partite degree of a divisible exception at size
+$n$, or zero if there is none.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $c,C>0$ such that for every integer $m\ge64$,
+\[
+ c f(m)\ \le\
+ E(m):=\sup_{r\ge3}\left(\dr-\frac{A_r(m)}m\right)
+ \ \le\ C f(m).
+\]
+In addition,
+\[
+ |E(m)-f(m)|\le C/m,\qquad E(m)\ge1/m,\qquad E(m)=o(m^{-1/2}).
+\]
+\end{theorem}
+
+The two alphabet sizes in \eqref{eq:rate} serve different purposes. At
+size $m$ a linear correction of margins and a rounding argument will
+cost $O(1/m)$ in normalized degree. At size $m^2$ we can afford the
+larger sampling error of order the inverse square root of the part size.
+The square in $S_r(m)$ measures the separation of the two moment
+profiles. The power $m$ combines the different values of $r$ at a cost
+bounded by an absolute factor. Finally, an explicit family with $r>m$
+will account for the term $1/m$ in the rate.
+
+\section{A geometric comparison on words}
+
+Write $\Delta_b=\{z\in\R^b:z\ge0,\ \sum z_\nu=1\}$. For any $r\ge3$
+and $n\ge2$, let $\cV$ be the space of functions on $[n]^r$ that are
+sums of functions of at most two positions. We use the same notation
+for the lists of uniform vectors and for $P$ as above. Put
+\[
+ \cK=\Delta_N\cap\cV,\qquad
+ \cL_t=\conv\{y_1,\ldots,y_R\}.
+\]
+The space $\cV$ is spanned by $\cB$. To see the action of $P$, take a
+basis for functions of one letter consisting of the constant one and
+$n-1$ mean-zero functions. A product of such basis functions has a set
+of positions on which it uses a mean-zero factor. The map $P_I$ retains
+the product if this set lies in $I$ and kills it otherwise. Consequently
+$P$ retains exactly the products with at most two such positions. Since
+each $P_I$ is symmetric, $P$ is the orthogonal projection onto $\cV$.
+
+Restriction to $J$ identifies $\cV$ linearly with $\R^J$. Indeed another
+basis of $\cV$ consists of one, the single-position indicators of letters
+different from $1$, and products of two such indicators in different
+positions. The corresponding coefficients are recovered successively
+from the words of $J$ with zero, one and two changes. Also
+\[
+ \aff(\cB)=\{x\in\cV:\sigma(x)=1\},\qquad
+ \sigma(x)=\sum_{\omega\in\Omega}x_\omega,
+\]
+since every vector of $\cB$ has mass one and they span $\cV$.
+
+\subsection*{A smaller coefficient formula}
+
+One can form all the moments in the rate using polynomials in only
+$|J|+1$ variables, even when $N$ is much larger. This observation
+also gives an explicit bound on the size of the algebraic expression.
+Let $d=|J|$, take $c_1,\ldots,c_b\in\R^d$, and put
+$y=\sum_i z_i c_i$, $s=\sum_i z_i^2$. For a multi-index $\alpha$ and
+$h\ge0$ an integer, direct expansion of \eqref{eq:moments} gives
+\begin{align*}
+ \cM_b[y^\alpha s^h]
+ &=\frac{\alpha!\,h!}{\prod_{l=0}^{|\alpha|+2h-1}(b+2l)}
+ [X^\alpha v^h]\prod_{i=1}^b
+ \left(\sum_{p,q\ge0}
+ \frac{(2p+4q-1)!!}{p!\,q!}
+ (X\cdot c_i)^p v^q\right).
+\end{align*}
+Here $X$ has $d$ formal variables, $v$ is a scalar indeterminate,
+$\alpha!=\prod_i\alpha_i!$, and brackets extract a coefficient.
+In fact each factor records the power $p+2q$ of $z_i$, and the
+denominator depends only on the total of these powers. The sums can
+be truncated to $p+q\le|\alpha|+h$.
+
+For $G_t$ take the restrictions of $y_\nu$ to $J$ as the $c_i$ and
+use $h=0$. For $H$ take the columns of $P$ restricted to $J$, so
+$y=(Pz)|_J$. The linear reconstruction from $J$ above gives $Pz$
+from $y$, and orthogonality gives $\|z-Pz\|_2^2=s-\|Pz\|_2^2$.
+Consequently the required polynomials in $y,s$ have degree at most
+$2k(2N^4+1)$. There are $N^{O(d)}$ monomials up to this degree in
+$d+1$ variables. Since $R\le N^2$ for $3\le r\le n$, ordinary polynomial
+products and matrix arithmetic thus suffice in $N^{O(d)}$ rational
+operations per profile value at rational $t$.
+
+\subsection*{Balanced tables}
+
+A table system $X$ consists of entries $X_{ij}(a,b)$ for $i<j$ and
+$a,b\in[n]$, extended by $X_{ji}(b,a)=X_{ij}(a,b)$. Call it balanced
+when
+\[
+ d_i(a)=\frac1n\sum_b X_{ij}(a,b)
+\]
+is independent of $j\ne i$, and put $d(X)=\min_{i,a}d_i(a)$. A system
+is representable if there are $w_\omega\ge0$ such that
+\begin{equation}\label{eq:extension}
+ X_{ij}(a,b)=\sum_{\omega:\,\omega_i=a,\ \omega_j=b}w_\omega.
+\end{equation}
+For a zero-one system the words carrying positive weight must select
+only present edges, so this is exactly fractional clique decomposition.
+For the proof define
+\[
+ W_r(n)=\sup\{d(X): X\text{ balanced},\ 0\le X\le1,\
+                       X\text{ not representable}\}
+\]
+with value zero for an empty family.
+
+Write $b_{ij}^{ab}\in\cB$ and $a_i^a\in\cA$ for the corresponding
+uniform vectors. Each balanced system defines a unique linear functional
+$\ell_X$ on $\cV$ by
+\begin{equation}\label{eq:functional}
+ \ell_X(b_{ij}^{ab})=X_{ij}(a,b),\qquad
+ \ell_X(a_i^a)=d_i(a).
+\end{equation}
+For a verification, the means $n^{-1}\sum_a d_i(a)$ are identical for
+all $i$ by summing each table in the two ways. Call the common value
+$\mu$. The signed array
+\[
+ g(\omega)=\sum_{i<j}X_{ij}(\omega_i,\omega_j)
+     -(r-2)\sum_i d_i(\omega_i)+\binom{r-1}{2}\mu
+\]
+has average $X_{ij}(a,b)$ on each two-position fiber. Indeed the terms
+in the first sum other than the fixed pair contribute
+$(r-2)(d_i(a)+d_j(b))+\binom{r-2}{2}\mu$, which the remaining terms
+cancel. Thus $\ell_X(x)=\sum_\omega g(\omega)x_\omega$
+works. Conversely the values of any linear functional on $\cB$ are
+balanced, since $a_i^a=n^{-1}\sum_b b_{ij}^{ab}$ for every $j\ne i$,
+with the coordinates transposed when needed.
+
+We will use the criterion
+\begin{equation}\label{eq:criterion}
+ X\text{ is representable}\quad\Longleftrightarrow\quad
+ \ell_X(h)\ge0\quad\text{for all }h\in\cK .
+\end{equation}
+For the forward implication apply \eqref{eq:extension} to the spanning
+vectors to get $\ell_X(x)=(N/n^2)\sum_\omega w_\omega x_\omega$.
+For the converse, the cone of representable systems is the nonnegative
+span of the word incidence vectors appearing in \eqref{eq:extension}.
+It is closed, since the total weight in a representation is the sum of
+any one table, and bounded weights have a convergent subsequence.
+If $X$ is outside this cone, finite-dimensional separation gives
+coefficients $c_{ij}^{ab}$ with nonnegative sum on every word and
+$\sum c_{ij}^{ab}X_{ij}(a,b)<0$. Then $\sum c_{ij}^{ab}b_{ij}^{ab}$
+is entrywise nonnegative and has negative image under $\ell_X$. Dividing
+by its positive total mass proves the criterion.
+
+\begin{lemma}\label{lem:geometry}
+For $0\le t<1$ the following implications hold.
+\begin{enumerate}
+\item If $t\ge W_r(n)$ then $\cK\subseteq\cL_t$.
+\item If $t\le W_r(n)-1/n$ then some $h\in\cK$ and linear functional
+$\ell$ on $\cV$ satisfy
+\[
+ 0\le\ell(x)\le(1-t)^{-1}\quad(x\in\cL_t),\qquad
+ 0\le\ell(u)\le1,\qquad \ell(h)\le-\frac1{2nD}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose some $h\in\cK$ is outside $\cL_t$. Strict separation followed
+by subtraction of a multiple of $\sigma$ gives a linear functional
+negative at $h$ and strictly positive on $\cL_t$. Scale it so its largest
+value on $\cB$ is one. Reading its values on $\cB$ as $X$ gives a
+balanced system in $[0,1]$. Its values on $\cA$ are all strictly above
+$t$, by the generators $(a-tb)/(1-t)$ with $\ell_X(b)=1$. By
+\eqref{eq:criterion}, $W_r(n)\ge d(X)>t$. This proves the first claim.
+
+For the second, take a nonrepresentable $X$ from the defining family
+with $d=d(X)>t+1/(2n)$. Choose $h\in\cK$ with $\ell_X(h)<0$. We can
+arrange that $h$ vanishes somewhere in each two-position fiber.
+For each pair of positions in turn, subtract on each of its fibers
+the minimum of the current function there. This subtracts a nonnegative
+combination of elements of $\cB$, so the image under $\ell_X$ remains
+negative. The function stays nonnegative and previous zeros persist.
+At the end renormalize its mass to one.
+
+For each $b\in\cB$ choose a zero $\omega(b)$ of $h$ in its fiber.
+The linear functional
+\[
+ L(x)=\frac1D\left(\frac N{n^2}\sum_{b\in\cB}x_{\omega(b)}
+                                   -\sigma(x)\right)
+\]
+has $L(h)=-1/D$. On a vector $b'\in\cB$ it equals the number of
+chosen zeros in the fiber of $b'$, counted with multiplicity, less one,
+all divided by $D$. This is in $[0,1]$, since the zero for $b'$ itself
+is counted. The same bounds hold on $\cA$ by averaging.
+Set $\theta=d-t$ and $\ell=(1-\theta)\ell_X+\theta L$. Its values on
+$\cB$ lie in $[0,1]$, and those on $\cA$ lie in $[t,1]$ because
+$(1-\theta)d\ge d-\theta=t$. The asserted bounds follow from the
+generators of $\cL_t$, from $u\in\conv(\cB)$ and from
+$\ell(h)\le-\theta/D$.
+\end{proof}
+
+\section{Why the moments give the required scale}
+
+We use two elementary facts about the unit sphere in $\R^b$ with its
+rotation invariant probability measure. For a uniform point $U$ on that
+sphere write $U^{[2]}=(U_1^2,\ldots,U_b^2)$. The first fact is
+\[
+ \cM_b[q]=\E q(U^{[2]}).
+\]
+Indeed a vector of $b$ independent standard normal variables has direction
+$U$ independent of its radius, by polar coordinates. The even moments
+of one standard normal are $(2e-1)!!$ by integration by parts, and
+integrating the radial density proportional to
+$s^{b-1}\exp(-s^2/2)$ gives the even radial moment
+$\prod_{\ell=0}^{a-1}(b+2\ell)$ of order $2a$. Dividing gives
+\eqref{eq:moments}.
+
+The second fact is that for a real polynomial $q$ of degree at most $a$,
+\begin{equation}\label{eq:sphere}
+ \max_{\|x\|_2=1}|q(x)|^2\le \binom{b+a}{b}\E |q(U)|^2.
+\end{equation}
+Take an orthonormal basis for the restrictions of these polynomials to
+the sphere in the mean square norm. The sum of squares of the basis
+functions is independent of the basis. By rotation invariance it is
+constant on the sphere, and its integral is the dimension of the space,
+at most the number of monomials $\binom{b+a}{b}$. Cauchy--Schwarz in
+this basis proves \eqref{eq:sphere}.
+
+We next check the range of the polynomial in \eqref{eq:flatten}. For
+$z\in\Delta_N$ let $s=\|z-Pz\|_2\le1$ and
+$\alpha=(1-N^{-2})(1-s^2)^{N^4}$. Every coordinate of $Pz$ is at least
+$-s$. If $\alpha>0$, then
+\[
+ \alpha^{-1}-1\ge N^{-2}+N^4s^2\ge 2Ns.
+\]
+Thus $(1-\alpha)/N-\alpha s\ge0$. Since $P$ preserves total mass,
+we obtain
+\begin{equation}\label{eq:range}
+ F(\Delta_N)\subseteq\cK,\qquad
+ F(h)=(1-N^{-2})h+N^{-2}u\quad(h\in\cK).
+\end{equation}
+The case $\alpha=0$ also gives the inclusion. Thus the range of $F$ on
+the simplex lies in $\cK$ and contains a slightly contracted copy of
+the whole section.
+
+\begin{proposition}\label{prop:profile}
+For $3\le r\le n$ and $0\le t<1$, the matrix $G_t$ is positive definite
+and $0<p_{r,n}(t)<1$. Moreover,
+\begin{align}
+ t\ge W_r(n)&\ \Longrightarrow\ p_{r,n}(t)\le \frac{1}{1+Q},
+                    \label{eq:low}\\
+ t\le W_r(n)-1/n&\ \Longrightarrow\ p_{r,n}(t)\ge \frac{Q}{1+Q}.
+                    \label{eq:high}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The squared coordinates of a sphere cover the simplex. Thus the range
+of $Y_t$ on such coordinates is $\cL_t$. It contains $\conv(\cB)$,
+which has nonempty relative interior in $\{\sigma=1\}\cap\cV$.
+For a coefficient vector $c$, let $q_c(x)=c^{\mathsf T}v(x)$.
+If $c^{\mathsf T}G_t c=0$, continuity and full support on the sphere
+show that $q_c$ vanishes on $\cL_t$. By homogeneity it vanishes on an
+open subset of $\cV$. Since restriction to $J$ is an isomorphism,
+the polynomial identity forces $c=0$. Likewise $H$ is positive definite
+by \eqref{eq:range}. This proves the asserted strict inequalities.
+
+Let $U$ and $V$ be uniform unit vectors in $\R^N$ and $\R^R$,
+respectively. To interpret $T$, take an orthonormal basis of the
+homogeneous polynomials of degree $k$ on $\cV$ in the mean square
+norm given by $Y_t(V^{[2]})$. Then $T$ is the sum of their squared
+norms under $F(U^{[2]})$. In fact the entries of $G_t^{-1/2}v$ give
+one such basis and their moment matrix under the latter law is
+$G_t^{-1/2}HG_t^{-1/2}$. This matrix is positive definite and has
+trace $T$. In particular $T$ is at least every ratio
+\begin{equation}\label{eq:ratio}
+ \frac{c^{\mathsf T}Hc}{c^{\mathsf T}G_t c}
+ =
+ \frac{\E q_c(F(U^{[2]}))^2}{\E q_c(Y_t(V^{[2]}))^2}
+ \qquad(c\ne0).
+\end{equation}
+If all these ratios are at most $B_0$, then $T\le Q B_0$.
+Indeed $|J|=\dim\cV\le D\le R$ and there are at most $Q$ monomials
+in $v$.
+
+If $t\ge W_r(n)$, Lemma~\ref{lem:geometry} and \eqref{eq:range} bound
+the numerator in \eqref{eq:ratio} by $\max_{\cL_t}q_c^2$. The polynomial
+$x\mapsto q_c(Y_t(x^{[2]}))$ has degree $2k$ or less. By
+\eqref{eq:sphere}, the ratio is at most $Q$. This gives $T\le Q^2$
+and proves \eqref{eq:low}.
+
+For the other direction, note that
+\begin{equation}\label{eq:sizes}
+ N\ge27,\qquad D\le N,\qquad R\le N^2 .
+\end{equation}
+In fact $D/N=3/n$ at $r=3$ and its successive ratios in $r$ are
+$(r+1)/((r-1)n)\le2/3$. Also $1+rn\le n^r$ when $3\le r\le n$.
+
+Take $t\le W_r(n)-1/n$ and use $h,\ell$ from the second part of
+Lemma~\ref{lem:geometry}. By \eqref{eq:range},
+\[
+ \ell(F(h))\le-\frac{1-N^{-2}}{2nD}+N^{-2}
+            \le-\frac1{4nD}.
+\]
+Here $(1+2nD)/N^2\le N^{-2}+2n/N<1/2$.
+Use the homogeneous polynomial on $\cV$
+\[
+ q(x)=\big(\sigma(x)-(1-t)\ell(x)\big)^k .
+\]
+It is some $q_c$, since all linear functions on $\cV$ can be written
+using the entries on $J$. Its values on $\cL_t$ belong to $[0,1]$,
+so the denominator in \eqref{eq:ratio} is at most one. Since
+$1-t\ge1/n$ and $n^2D\le N^2$,
+\[
+ q(F(h))\ge\left(1+\frac1{4N^2}\right)^k .
+\]
+The degree in the sphere variables of $q(F(U^{[2]}))$ is at most
+$(4N^4+2)k$. Apply \eqref{eq:sphere} at a point with $U^{[2]}=h$ to get
+\[
+ T\ge
+ \left(1+\frac1{4N^2}\right)^{2k}
+ \binom{N+(4N^4+2)k}{N}^{-1}.
+\]
+For clarity, $Q\le N^{7N^2}$ and the last binomial coefficient is at
+most $N^{11N}$, by \eqref{eq:sizes} and $k=N^6$. Using
+$\log(1+x)\ge x/2$ for $0\le x\le1$ gives
+\[
+ \log T\ge N^4/4-11N\log N
+         \ge 28 N^2\log N\ge 4\log Q.
+\]
+The middle inequality follows from $\log N\le\sqrt N$ and
+$N^{3/2}/4\ge 28+11/N$ for $N\ge27$. This proves \eqref{eq:high}.
+\end{proof}
+
+The next consequence explains the use of the squared differences at
+two alphabet sizes. For $n=m$ or $m^2$ and $3\le r\le m$ put
+$\chi_n(t)=\one_{\{t<W_r(n)\}}$. The interval between $W_r(n)-1/n$
+and $W_r(n)$ contains at most two of the $t_j$. At every other $t_j$,
+Proposition~\ref{prop:profile} bounds the absolute difference between
+$p_{r,n}$ and $\chi_n$ by $1/(1+Q)\le1/m$. Thus the mean absolute
+difference over the $m$ points is at most $3/m$.
+The map $x\mapsto x^2$ is $2$-Lipschitz on $[-1,1]$. Replacing both
+profiles by their respective indicators in $S_r(m)/m$ costs at most
+$12/m$. The squared difference of the indicators is the indicator
+of a half-open interval. The fraction of the midpoints in any such
+interval differs from its length by at most $1/m$. Hence
+\begin{equation}\label{eq:comparison}
+ \left|\frac{S_r(m)}m-\big|W_r(m^2)-W_r(m)\big|\right|\le\frac{13}m.
+\end{equation}
+
+\section{From tables to simple graphs}
+
+We need two elementary examples. For $r\ge3$ and $n\ge64$ we have
+\begin{equation}\label{eq:examples}
+ \frac{A_r(n)}n\ \ge\
+ \max\left\{\frac34-\frac2n,\ 1-\frac1{r-1}-\frac1n\right\}.
+\end{equation}
+For the second bound give each part the same coloring with $r-1$
+colors, with color sizes differing by at most one, allowing empty
+colors. Join exactly the differently colored vertices across parts.
+The graph is divisible, has edges, and has no $K_r$.
+
+For the first bound, give each part two classes of sizes
+$a=\lfloor n/2\rfloor$ and $b=\lceil n/2\rceil$. From each complete
+bipartite pair delete an $s$-regular bipartite graph within each
+corresponding class, where $s=\lceil n/4\rceil+1$. This is possible
+by taking $s$ cyclic shifts within each class. All degrees to other
+parts are $n-s$. In any fractional decomposition the total clique
+weight is $n(n-s)$, by summing over a single pair of parts. Every
+clique has a same-class edge among the first three positions, but the
+total number of these edges is
+\[
+ 3(a^2+b^2-ns)< n(n-s)
+\]
+since $s>n/4+3/(4n)$. This proves the first bound.
+
+The following correction will be used twice. Its linear dependence
+on the errors is useful when the errors have mean zero.
+
+\begin{lemma}\label{lem:repair}
+Let $B=(B_{ab})$ be an $n$ by $n$ matrix with entries in $[0,1]$
+and all row and column sums at least $2n/3$. Suppose prescribed row
+and column changes $e_a,f_b$ have equal totals and absolute values at
+most $h$. There exists a matrix $Z$ with these row and column sums,
+linear in $(e,f)$ for fixed $B$, satisfying
+\[
+ |Z_{ab}|\le \frac{17h}{n}B_{ab}.
+\]
+\end{lemma}
+
+\begin{proof}
+First let $U_{ab}=e_a B_{ab}/\sum_c B_{ac}$.
+The residual column changes $z_b=f_b-\sum_a U_{ab}$ have sum zero
+and satisfy $|z_b|\le5h/2$. For any two columns put
+\[
+ p_{bc}=\sum_a B_{ab}B_{ac}
+ \ \ge\sum_a (B_{ab}+B_{ac}-1)\ge n/3 .
+\]
+Take
+\[
+ Z_{ab}=U_{ab}+
+ \sum_{c=1}^n \frac{z_b-z_c}{n}\frac{B_{ab}B_{ac}}{p_{bc}} .
+\]
+The added terms cancel in each row by antisymmetry and give exactly
+$z_b$ in column $b$. Their absolute values sum at a fixed entry to
+at most $15hB_{ab}/n$. Together with the first term this suffices.
+\end{proof}
+
+\begin{lemma}\label{lem:integer}
+For all $n\ge64$ and $r\ge3$,
+\[
+ 0\le W_r(n)-A_r(n)/n\le33/n .
+\]
+\end{lemma}
+
+\begin{proof}
+The first inequality follows by taking zero-one systems. In fact it
+is strict here. By \eqref{eq:examples} there is a simple graph attaining
+$A_r(n)$ in the exceptional family. Its normalized minimum degree is
+less than one since the complete graph across the parts is representable.
+Mixing its indicator with a sufficiently small positive proportion of
+the all-ones system increases that minimum while staying outside the
+closed cone in \eqref{eq:extension}.
+
+For the upper bound, \eqref{eq:examples} lets us restrict attention to
+nonrepresentable systems $X$ with $d(X)\ge2/3$. Set $\lambda=1-32/n$.
+We will express
+$\lambda X$ as an average of balanced zero-one systems with minimum
+degree at least $\lambda n d(X)-1$.
+
+The target degrees $s_{i,a}=\lambda n d_i(a)$ have identical part
+totals. In each part order the vertices and put
+$C_{i,a}=\sum_{b\le a}s_{i,b}$, with $C_{i,0}=0$. Use one common
+uniform random number $U$ on $[0,1)$ and choose integers
+\[
+ l_{i,a}=\lfloor C_{i,a}+U\rfloor-\lfloor C_{i,a-1}+U\rfloor.
+\]
+They have equal part totals, differ from the targets by less than one,
+and have means $s_{i,a}$. In each pair apply Lemma~\ref{lem:repair}
+with $B=X_{ij}$ to the changes $l_{i,a}-s_{i,a}$ and
+$l_{j,b}-s_{j,b}$. Add the resulting matrix to $\lambda X_{ij}$.
+All entries remain in $[0,1]$ because
+$0\le\lambda-17/n\le\lambda+17/n\le1$. Linearity makes each added
+matrix have mean zero.
+
+Every resulting pair matrix has integer margins. Such a matrix in
+$[0,1]$ is a convex combination of zero-one matrices with the same
+margins. Indeed, if there are fractional entries, their bipartite
+support has minimum degree at least two on its nonisolated vertices.
+On an even cycle change entries alternately up and down. In each of
+the two directions go as far as possible in the unit box, then take
+the convex combination of the two endpoints that gives the starting
+matrix. The number of fractional entries decreases on either branch.
+This proves the assertion by induction. Use the combinations
+conditionally in all pairs, keeping the margins $l_{i,a}$.
+
+If every system in the resulting average were representable, so would
+be $\lambda X$ and hence $X$. Some simple graph therefore fails, with
+minimum partite degree at least
+$\lambda n d(X)-1\ge n d(X)-33$. Taking a supremum proves the claim.
+\end{proof}
+
+Cloning every label $s$ times, with pair entries unchanged on the
+corresponding rectangles, preserves normalized degrees and failure of
+representability. Indeed a representation of the larger system would
+collapse to one of the old system upon dividing the summed word weights
+by $s^2$. Thus $W_r(sn)\ge W_r(n)$. The same argument for simple graphs
+shows that
+\[
+ A_r(n)/n\le\dr.
+\]
+To see this directly, every $c<A_r(n)/n$ fails the defining property
+with $\varepsilon=(A_r(n)/n-c)/2$ at arbitrarily large multiples of $n$.
+For any fixed $n$, applying Lemma~\ref{lem:integer} at size $sn\ge64$
+gives $W_r(n)\le W_r(sn)\le\dr+33/(sn)$. Letting $s$ tend to infinity
+proves $W_r(n)\le\dr$ at every size. In particular for each $s\ge1$,
+\begin{equation}\label{eq:chain}
+ A_r(n)/n\le W_r(n)\le W_r(sn)\le\dr .
+\end{equation}
+
+\section{A uniform estimate for taking half of a set}
+
+Here and below $\log$ denotes the natural logarithm. The next estimate
+uses the small sum of each row to compensate for the number of parts.
+
+\begin{lemma}\label{lem:half}
+Suppose $l$ is even, $r\ge3$, and at most $rl$ vectors in $[0,1]^l$
+are given, each of coordinate sum at most $6l/r$. There exists a choice
+of signs $\epsilon_j\in\{-1,1\}$ with zero sum such that for each vector
+$x$ in the family
+\[
+ \left|\sum_j \epsilon_j x_j\right|\le K_r'\sqrt l ,
+ \qquad K_r'\le K=10^5,\quad \lim_{r\to\infty}K_r'=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Pair the $l$ positions arbitrarily and require opposite signs within
+a pair. The vector to be tested against the $l/2$ pair signs now
+consists of differences. On any $a$ still unassigned pairs its Euclidean
+norm is at most
+\[
+ B_a=\min\{\sqrt a,\sqrt{6l/r}\},
+\]
+since $(x_i-x_j)^2\le x_i+x_j$.
+
+Write $M=rl$. We prove that signs can be fixed on at least $a/4$
+of the remaining pairs, leaving the others zero for now, with absolute
+contribution to each sum at most
+\begin{equation}\label{eq:partial}
+ 16 B_a \sqrt{\log(e^2 M/a)} .
+\end{equation}
+Take independent uniform random signs on the $a$ pairs. For any one
+difference vector the signed sum $Z$ satisfies
+$\Pr(|Z|\ge s B_a)\le 2\exp(-s^2/2)$ for $s>0$. This follows by
+multiplying the exponential moment bounds
+$\cosh x\le \exp(x^2/2)$ and optimizing the exponential Markov bound
+for each tail.
+
+Put $b=16\sqrt{\log(e^2 M/a)}$ and round $Z/(bB_a)$ to its nearest
+integer $Y$, resolving ties consistently. For integers $j\ge1$,
+\[
+ \Pr(|Y|\ge j)\le 2\exp(-(j-1/2)^2 b^2/2)
+      \le 2z^j,\qquad z=\exp(-b^2/8).
+\]
+The entropy of $Y$ in bits is at most $16\sqrt z$. Indeed the
+contribution of zero in natural units is at most $\Pr(Y\ne0)\le2z$.
+Using $-p\log p\le 2\sqrt p$ for the other values, the entropy in
+bits is bounded by
+\[
+ \frac{2z+4\sqrt{2}\sqrt z/(1-\sqrt z)}{\log 2}
+ \le16\sqrt z
+\]
+because $\sqrt z=(e^2M/a)^{-16}\le e^{-32}$. This is at most
+$a/(10M)$.
+
+The vector of all the rounded integers therefore has entropy at most
+$a/10$ bits, by subadditivity. For completeness, the joint entropy
+is bounded by the sum of the individual entropies since
+$\sum p\log(p/q)\ge0$ for the joint mass function $p$ and the product
+$q$ of its marginals, by $\log x\le x-1$. Also the largest point mass
+is at least two to the negative entropy, by averaging the negative
+logarithms of the masses. It follows that at least $2^{0.9a}$ sign
+vectors give a single vector of rounded integers.
+
+A Hamming ball of radius $\lfloor a/4\rfloor$ in the sign cube has
+size at most
+\[
+ \sum_{j\le a/4}\binom aj
+ \le 3^{a/4}(1+1/3)^a<2^{0.9a}.
+\]
+Thus two of the sign vectors in that class differ on more than $a/4$
+positions. Half their difference gives signs on those positions and
+zero elsewhere. Their original sums for each test lay in the same
+rounding interval, which proves \eqref{eq:partial}.
+
+Repeat on the remaining positions. After $j$ steps there are at most
+$l(3/4)^j$ unassigned. The bound
+$B_a\le a^{1/4}(6l/r)^{1/4}$ and the fact that
+$x^{1/4}\sqrt{\log(e^2M/x)}$ is increasing for $0<x\le M$ show
+that the total discrepancy is at most
+\[
+ 16\,(6/r)^{1/4}\sqrt l\,
+ \sum_{j\ge0}(3/4)^{j/4}
+     \sqrt{\log(e^2r)+j\log(4/3)} .
+\]
+Since $(3/4)^{1/4}<0.94$ and $\sqrt{j\log(4/3)}\le j$, the bound
+holds with
+\[
+ K_r'=16(6/r)^{1/4}
+ \left(\frac{\sqrt{\log(e^2r)}}{0.06}+\frac1{0.06^2}\right).
+\]
+This tends to zero and is at most $10^5$ by
+$\sqrt{\log(e^2r)}\le2r^{1/4}$. The opposite signs in each pair give
+the required zero total.
+\end{proof}
+
+\section{Passing to an arbitrary prescribed size}
+
+\begin{proposition}\label{prop:sampling}
+For all $r\ge3$ and $m\ge64$,
+\[
+ \dr\le W_r(m)+\frac{L}{\sqrt m},
+ \qquad B=4K,\qquad L=2000 B ,
+\]
+where $K$ is as in Lemma~\ref{lem:half}.
+\end{proposition}
+
+\begin{proof}
+Write $p=W_r(m)$ and $\eta=B/\sqrt m$. We may suppose
+$p+L/\sqrt m\le1$, which implies $\sqrt m\ge L$. By
+\eqref{eq:examples},
+\begin{equation}\label{eq:rcontrol}
+ p\ge3/4-2/m,\qquad
+ L/\sqrt m\le1-p\le 1/(r-1)+1/m,\qquad
+ r\le 3\sqrt m/L.
+\end{equation}
+The last inequality follows from $r\le1+\sqrt m/(L-1)$.
+
+Let $G$ be a divisible simple graph of arbitrary part size $n$ with
+$\dd(G)/n\ge p+L/\sqrt m$. Denote its indicator by $A$. Suppose that
+it fails to have a fractional decomposition. Separate $A$ from the
+closed cone generated by the clique incidence vectors of $G$. We get
+a linear functional $y$ nonnegative on those vectors with $y(A)<0$.
+Use the real vector space $\mathcal S$ of balanced systems supported
+on the edges of $G$. It contains $A$, so
+\[
+ M_y=\max\{|y(Z)|:Z\in\mathcal S,\ \|Z\|_\infty\le1\}>0 .
+\]
+Take a maximizer $Z$ with $y(Z)=-M_y$ and put
+\begin{equation}\label{eq:perturb}
+ X=(1-200\eta)A+100\eta Z .
+\end{equation}
+Thus $X$ is balanced, zero off $G$, and on $G$ its entries lie in
+$[1-300\eta,1-100\eta]$. In particular
+\begin{equation}\label{eq:row}
+ d(X)\ge p+1700\eta .
+\end{equation}
+
+\paragraph{Sampling.}
+Choose $l_0=m2^s$ so large that $n/l_0\le1/\sqrt m$.
+In each part start with $l_0$ copies of the original labels altogether,
+each label occurring either $\lfloor l_0/n\rfloor$ or
+$\lceil l_0/n\rceil$ times. Lift entries of $X$ by the labels.
+For each copy of an original vertex $v$, every initial row average
+differs from the original normalized row $d_v(X)$ by at most
+$n/l_0$, by summing the errors in the letter frequencies.
+
+At a stage with $l>m$ copies per part, to take half of part $i$ apply
+Lemma~\ref{lem:half} to all rows into that part of the array $1-X$ on
+the current copies. There are at most $(r-1)l$ rows. The signs give
+two complementary halves, each of which changes every row average
+of $X$ by at most $K/\sqrt l$. Indeed the change is the signed sum
+divided by $l$, up to sign. Choose one of the two halves uniformly,
+independently in the different parts, after computing all the splits
+from the current arrays.
+
+To justify the row-sum hypothesis inductively, the error in any
+surviving row average, including the initial error, never exceeds
+\[
+ \frac1{\sqrt m}+\sum_{j\ge1}\frac K{\sqrt{2^jm}}
+ \le\eta .
+\]
+At the initial stage and after any justified steps, \eqref{eq:row}
+therefore bounds the average row deficit by $1-p$. As $r\le m$,
+\eqref{eq:rcontrol} gives $1-p\le 1/(r-1)+1/m\le5/(2r)<6/r$.
+This justifies the next step. At size $m$ all
+remaining row averages into all other parts differ from their original
+values by at most $\eta$. Furthermore, any two particular initial
+copies in different parts both survive to the end with probability
+$(m/l_0)^2$. Conditional on the past and on current survival the
+probability of surviving the next step together is $1/4$.
+
+\paragraph{Restoring the margins.}
+In part $i$ let $b_i$ be the mean of $d_v(X)$ over the surviving
+copies there, counting multiplicities. The mean of the sampled
+$i,j$ table is within $\eta$ of both $b_i$ and $b_j$. Consequently,
+with $\bar b=r^{-1}\sum_i b_i$, we have $|b_i-\bar b|\le2\eta$.
+Give each surviving copy of $v$ in part $i$ the target normalized
+degree
+\[
+ d_v(X)+\bar b-b_i .
+\]
+These target degrees have equal part totals. In each table the
+required changes in unnormalized margins have magnitude at most
+$3m\eta$. The sampled indicator of $G$ dominates the sampled $X$
+entrywise, so by \eqref{eq:row} and the error bound its minimum row
+and column sum is at least $2m/3$. Apply Lemma~\ref{lem:repair}
+using this indicator for the matrix in that lemma. It gives corrections
+to the sampled $X$ bounded by $51\eta$ per entry and zero on missing
+edges. By \eqref{eq:perturb} the corrected system $X'$ has its entries
+on edges in $[1-351\eta,1-49\eta]\subset[0,1]$, since $\eta\le1/2000$.
+It is balanced with minimum normalized degree
+at least $p+1698\eta>W_r(m)$. Thus every outcome is representable.
+
+\paragraph{Returning to the original vertices.}
+For each outcome sum $X'$ over surviving pairs of copies with a given
+original pair of labels and multiply by $(n/m)^2$. This produces a
+balanced system on the original parts in the cone generated by the
+cliques of $G$. Indeed one can sum the representing weights over the
+corresponding words of copies with the same scaling. A positive word
+cannot use a missing edge. Write $\overline X$ for the expectation
+of the resulting system. We have $\overline X\in\mathcal S$ and
+$y(\overline X)\ge0$.
+
+For an original label $v$ denote its initial multiplicity by $c_v$ and
+put $\rho_v=nc_v/l_0$, so $|\rho_v-1|\le1/\sqrt m$. For an original
+pair $v,w$ in distinct parts, the joint survival probability gives
+\[
+ |\overline X_{vw}-\rho_v\rho_w X_{vw}|
+       \le 51\eta\rho_v\rho_w .
+\]
+This follows by summing the error bound over all $c_vc_w$ possible
+pairs, with no independence assumption about their corrections.
+Since $\sqrt m\ge L$, it follows that
+\[
+ \|\overline X-X\|_\infty
+ \le 51\eta(1+1/\sqrt m)^2+3/\sqrt m\le60\eta.
+\]
+The difference is in $\mathcal S$. Applying the definition of $M_y$
+and \eqref{eq:perturb} now gives
+\[
+ 0\le y(\overline X)
+ \le (1-200\eta)y(A)-100\eta M_y+60\eta M_y<0 .
+\]
+This contradiction proves the proposition.
+\end{proof}
+
+For later use, when $3\le r\le m$ the same proof gives
+\begin{equation}\label{eq:large-r}
+ \dr-W_r(m)\le 8000 K_r'/\sqrt m .
+\end{equation}
+Indeed take $B=4K_r'$ and $L=2000B$ instead, with the initial
+$n/l_0\le\min(1,K_r')/\sqrt m$. Now $r\le m$ gives the needed bound
+$1-p\le5/(2r)$ directly. When the conclusion is nontrivial we still
+have $\eta\le1/2000$. In the last error estimate use
+$51\eta(1+1/\sqrt m)^2+3K_r'/\sqrt m\le70\eta$ for $m\ge64$,
+which is still strictly less than $100\eta$.
+
+\section{Matching the two bounds}
+
+For $m\ge2$ put $e_r(m)=\dr-A_r(m)/m$. For $m\ge64$, \eqref{eq:chain},
+Lemma~\ref{lem:integer} and Proposition~\ref{prop:sampling} give the
+uniform bound
+\[
+ 0\le e_r(m)\le L/\sqrt m+33/m .
+\]
+For $3\le r\le m$, use the sampling estimate at $m^2$ and rounding
+at $m$. Since $W_r(m^2)\ge W_r(m)$, we have
+\begin{align*}
+ 0&\le e_r(m)-\big(W_r(m^2)-W_r(m)\big)\\
+  &=\big(\dr-W_r(m^2)\big)
+      +\big(W_r(m)-A_r(m)/m\big)\le (L+33)/m.
+\end{align*}
+Combining with \eqref{eq:comparison} yields the two-sided comparison
+\begin{equation}\label{eq:finite}
+ \left| e_r(m)-\frac{S_r(m)}m\right|\le\frac{D_0}m,
+ \qquad D_0=L+46 .
+\end{equation}
+
+For $r>m$, use $m$ colors once each in every part and keep exactly
+the cross pairs of different colors. There is no $K_r$ and the degree
+is $m-1$. Degree $m$ forces the complete multipartite graph, whose
+constant clique weight $m^{2-r}$ works. Hence $A_r(m)=m-1$.
+At arbitrarily large multiples of $r-1$, the coloring construction
+with $r-1$ equal classes gives $\dr\ge 1-1/(r-1)$. Therefore for
+each fixed $m\ge2$,
+\[
+ \frac1m-\frac1{r-1}\le e_r(m)\le\frac1m\quad(r>m),
+ \qquad \sup_{r>m}e_r(m)=\frac1m .
+\]
+This is a limit argument and requires no maximizing $r$.
+
+Finally, let $s=\max_{3\le r\le m}S_r(m)/m$ for $m\ge64$. The elementary
+comparison of the maximum and the $\ell^m$ norm, using $m^{1/m}\le2$,
+gives
+\[
+ 1/m+s\le f(m)\le1/m+2s .
+\]
+By \eqref{eq:finite} and the exact supremum for $r>m$,
+\[
+ E(m)\le s+D_0/m\le D_0 f(m),\qquad
+ f(m)\le1/m+2E(m)+2D_0/m\le(2D_0+3)E(m).
+\]
+This proves the matching estimates of Theorem~\ref{thm:main} with
+$c=(2D_0+3)^{-1}$, $C=D_0$ and $m_0=64$.
+
+For the additive estimate, \eqref{eq:comparison} and
+$W_r(m^2)-W_r(m)\le e_r(m)$ give $s\le E(m)+13/m$.
+Also $m^{1/m}\le1+1/\sqrt m$ for $m\ge64$, since
+$\log m\le\sqrt m-1/2\le m\log(1+1/\sqrt m)$. Thus
+\[
+ f(m)-E(m)\le \frac{14}m+\frac{s}{\sqrt m}
+ \le\frac{14+L+46/\sqrt m}{m}\le\frac{D_0}{m}.
+\]
+The reverse estimate follows from $E(m)\le s+D_0/m$.
+In particular $f(m)/E(m)\to1$ along any sequence on which
+$mE(m)\to\infty$. The matching bounds above also apply when
+$mE(m)$ stays bounded.
+
+\section{A further bound on the scale of the rate}
+
+We show that $\sqrt m\,E(m)\to0$, so the same holds for
+$\sqrt m\,f(m)$. By \eqref{eq:large-r}, Lemma~\ref{lem:integer}
+and the exact supremum for $r>m$, it suffices to prove
+\begin{equation}\label{eq:little}
+ \dr-W_r(m)=o(m^{-1/2})\qquad\text{for each fixed }r .
+\end{equation}
+All constants in this section may depend on the fixed $r$.
+The key is to obtain one limiting system of bounded functions on
+which stratified sampling has smaller mean error than independent
+uniform sampling. A signed perturbation at the boundary of the cone
+will ensure that the limit retains a quantitative obstruction.
+
+\subsection{Bounded linear functionals at the boundary}
+
+In this section use uniform probability measure in each finite part,
+and write $\int$ for integration with respect to the appropriate
+product of these measures. For systems of tables put
+\[
+ \langle X,Y\rangle=\sum_{i<j}\int X_{ij}Y_{ij},\qquad
+ Y[\omega]=\sum_{i<j}Y_{ij}(\omega_i,\omega_j).
+\]
+Call a system $U$ null if $U[\omega]=0$ on every word. The orthogonal
+complement of the subspace of null systems consists exactly of the
+balanced systems. Indeed it is spanned by the word incidence vectors,
+all balanced. Conversely the signed array $g$ constructed for
+\eqref{eq:functional}, multiplied by $n^{2-r}$, gives signed word
+weights for any balanced system.
+
+Put $\lambda=\dr$. We have $\lambda\ge1-1/(r+1)$.
+To verify this, use $r-1$ equal classes in every part and delete a
+regular graph of degree $sn$ within corresponding classes for a rational
+$1/(r+1)<s<1/(r-1)$, at arbitrarily large suitable multiples.
+Each clique must have a same-class pair, but
+\[
+ \binom r2\big(1/(r-1)-s\big)<1-s .
+\]
+The left side times $n^2$ counts the available same-class edges and
+the right side times $n^2$ is the required total weight. Now let $s$
+decrease to $1/(r+1)$. In particular we may fix
+\[
+ 1-1/r<d_0<\lambda.
+\]
+
+\begin{lemma}\label{lem:bounded}
+There are systems $X,Y,Z$ on parts of size $n$ along a sequence
+$n\to\infty$ satisfying
+\begin{align*}
+ &X,Z\text{ balanced},\qquad 0<X\le1,\qquad |Z|\le X,\qquad
+                   d(X)\longrightarrow\lambda,\\
+ &\|Y\|_\infty\le C_r,\qquad Y[\omega]\ge0\text{ for every }\omega,
+ \qquad\langle X,Y\rangle=0,\qquad \langle Z,Y\rangle=-1 .
+\end{align*}
+Here $C_r$ is independent of $n$.
+\end{lemma}
+
+\begin{proof}
+By the estimates already proved, we can start with nonrepresentable
+balanced systems of minimum normalized degree tending to $\lambda$
+and at least $d_0$. Follow the line segment from each such system
+towards the all-ones system. Let $X$ be the first point in the closed
+cone of representable systems. It has strictly positive entries,
+and $d(X)\le W_r(n)$ by approach from outside the cone, so
+$d(X)\to\lambda$. At $X$ there is a supporting functional $Y$
+nonzero on the span of the cone, with $Y[\omega]\ge0$ and
+$\langle X,Y\rangle=0$. This follows by taking a subsequential limit of
+unit separating functionals in that span along the segment.
+
+Choose the representative modulo null systems minimizing
+$\langle X,|Y|\rangle$ and scale it so that this minimum is one.
+This is possible since $X>0$ gives a norm in finite dimensions.
+There is a balanced $Z$ with $|Z|\le X$ and $\langle Z,Y\rangle=-1$.
+Indeed the functional $aY+U\mapsto-a$ on the span of $Y$ and the null
+systems has norm at most one for the norm $\langle X,|\cdot|\rangle$.
+Extend it with that bound by Hahn--Banach. Its representing table
+$Z$ has the entrywise bound by testing individual entries, and is
+balanced because it annihilates every null system.
+
+We prove that adding a null system to $Y$ makes it bounded, retaining
+all the required identities. Below, a density of a finite probability
+law is relative to the uniform measure unless otherwise stated.
+Put $s=r-1$. Choose $0<\eta,\epsilon<1$ so small that
+\begin{equation}\label{eq:link}
+ \frac{(1+\epsilon)(1-d_0)}{d_0(1-\eta)}<\frac1s .
+\end{equation}
+This uses $d_0>1-1/r$. For a system $V$ write
+\[
+ R_i^V(a)=\sum_{j\ne i}\int X_{ij}(a,b)|V_{ij}(a,b)|\,db,
+ \qquad R_i=R_i^Y .
+\]
+In particular $\sum_i\int R_i=2$. For any $V$ with $V[\omega]\ge0$
+we have, writing $v^-=\max\{-v,0\}$,
+\begin{equation}\label{eq:greedy}
+ V_{ij}(a,b)^-\le C\left(R_i^V(a)+R_j^V(b)+\langle X,|V|\rangle\right).
+\end{equation}
+Here and for the rest of this proof $C$ denotes a finite bound
+depending only on $r,d_0,\eta,\epsilon$, which may increase from
+line to line. To prove \eqref{eq:greedy}, fix the indicated pair and
+fill the other positions in order, uniformly among letters with
+$X\ge\eta$ towards all earlier letters. Each earlier letter excludes
+at most $(1-d_0)/(1-\eta)$ of the next part. The allowed fraction is
+therefore at least $1-s(1-d_0)/(1-\eta)>0$. Each new conditional
+density is bounded by the reciprocal of this constant, and a pair of
+new letters has density bounded by its square. On all new pairs
+$|V|\le X|V|/\eta$. Average $-V_{ij}(a,b)\le\sum_{kl\ne ij}|V_{kl}|$
+over these completions to obtain \eqref{eq:greedy}.
+
+Normalize any representation of $X$ to a probability law on words.
+All its positive words have $Y[\omega]=0$ by $\langle X,Y\rangle=0$.
+Fix a position $i$ and letter $a$. Conditional on that letter the
+marginal at $j\ne i$ has density
+$\rho_j(b)=X_{ij}(a,b)/d_i(a)\le1/d_0$. Write
+\[
+ m_{ij}(a)=\int \rho_j(b)Y_{ij}(a,b)\,db,\qquad
+ M_i(a)=\sum_{j\ne i}m_{ij}(a).
+\]
+Averaging $Y[\omega]=0$ conditionally shows $M_i(a)\le C$. Indeed
+the negative parts on the other pairs are bounded by
+\eqref{eq:greedy} with $V=Y$, and the conditional mean of each $R_j$
+is bounded by $d_0^{-1}\int R_j$.
+
+We need information also for perturbations of the marginals.
+Let $\rho'_j=(1+\epsilon f_j)\rho_j$, where
+$|f_j|\le1$ and $\int f_j\rho_j=0$. There is a probability law on
+the $s$ other positions with these marginals, using only pairs with
+$X_{jk}\ge\eta$ and with pair densities bounded by
+$s^2\rho'_j\rho'_k$. To prove this, consider all probability laws
+obeying the support and pair bounds alone. To show their marginal
+vectors contain the prescribed vector, by separation of a compact
+convex set it suffices, for any one-position cost functions $c_j$,
+to find such a law with expected sum at most
+$\sum_j\int c_j\rho'_j$.
+
+Take a uniform random order of the $s$ positions. At step $l$, the
+forbidden mass under the next $\rho'_j$ is at most $(l-1)/s$ by
+\eqref{eq:link}. From the available mass take the cheapest $1/s$
+under $c_j$, splitting atoms if needed, and sample from it after
+normalization. The conditional density relative to $\rho'_j$ is at
+most $s$, giving the desired pair bounds for each order. If $q_j$
+is the increasing quantile function of $c_j$ under $\rho'_j$, the
+conditional cost at this step is at most
+\[
+ s\int_{(l-1)/s}^{l/s}q_j(t)\,dt .
+\]
+Indeed, for $0<u<1/s$, at least $u$ of the available mass has cost
+at most $q_j((l-1)/s+u)$, since at most $(l-1)/s$ was deleted.
+Integrating this quantile bound justifies the estimate even with
+ties and signed costs. Each position has
+uniform rank in the order, so the stated sum bound follows. This proves
+the assertion about the perturbed marginals.
+
+Insert the fixed letter $a$ and average $Y[\omega]\ge0$ under this
+law. The total expected absolute cost on the other pairs is at most
+$s^2((1+\epsilon)/d_0)^2\langle X,|Y|\rangle/\eta$. Hence
+\[
+ \sum_{j\ne i}\int \rho'_j(b)Y_{ij}(a,b)\,db\ge-C.
+\]
+In particular $M_i(a)\ge-C$. For each $j$ take
+$f_j=(\int \rho_j g_j-g_j)/2$ with
+$g_j(b)=\operatorname{sign}(Y_{ij}(a,b)-m_{ij}(a))$. This choice
+subtracts
+\[
+ \frac{\epsilon}{2}\sum_{j\ne i}
+ \int\rho_j(b)|Y_{ij}(a,b)-m_{ij}(a)|\,db
+\]
+from $M_i(a)$ in the last inequality. Thus the sum of the mean absolute
+deviations is bounded by $C$.
+
+For all positions and letters set $u_{ij}(a)=-m_{ij}(a)+M_i(a)/s$
+and put $V_{ij}(a,b)=Y_{ij}(a,b)+u_{ij}(a)+u_{ji}(b)$.
+Since $\sum_{j\ne i}u_{ij}(a)=0$, the addition is null. In
+$R_i^V(a)$ the terms from $Y_{ij}+u_{ij}$ are bounded in total
+by the deviation bound and the bound on $M_i(a)$. The contributions
+of $u_{ji}$ are bounded by $4/d_0$, since
+$\sum_{j\ne i}|u_{ij}(a)|\le 2R_i(a)/d_0$ and $\sum_i\int R_i=2$.
+Therefore all $R_i^V(a)$ are bounded, as is $\langle X,|V|\rangle$.
+By \eqref{eq:greedy} the negative parts of $V$ are uniformly bounded.
+Every entry occurs in a positive word of the representation since
+$X>0$. On that word $V[\omega]=0$, bounding the positive part too.
+Replacing $Y$ by $V$ proves the lemma.
+\end{proof}
+
+\subsection{A common limiting system}
+
+Identify each finite part of size $n$ with $n$ intervals of length
+$1/n$ in $[0,1]$ and each table with its step function. For limiting
+systems on copies of $[0,1]$ we use Lebesgue measure, with balancing
+defined by equality of row integrals almost everywhere. The minimum
+normalized degree means the essential infimum of these row integrals.
+
+We record explicitly the compactness argument we need. For a kernel
+$A$ on the unit square put
+\[
+ \|A\|_\square=\sup_{S,T}\left|\int_{S\times T} A\right|,
+\]
+over measurable sets. For any countable list of uniformly bounded
+table systems on each of a sequence of finite spaces, one can pass
+to a subsequence and permute the labels in each part so that every
+listed kernel converges in this norm and weakly in $L^2$. The same
+permutations work throughout the list.
+
+Here is a proof. In each finite space build successively refining
+partitions in each part. At level $j$ the first $j$ systems, on each
+pair of parts, must be within $1/j$ in $\|\cdot\|_\square$ of their
+block averages. Start with the previous partitions, initially trivial.
+If a bound fails, split the two partitions involved by a witnessing
+rectangle. Its sides may be taken to be sets of labels, since maximizing
+a bilinear function over two boxes of fractions can be done at endpoints
+one box at a time. The sum of squared $L^2$ norms of the block averages
+for the first $j$ systems increases by at least $1/j^2$. Indeed each
+averaging is an orthogonal projection, and the change of the offending
+average has integral of absolute value greater than $1/j$ on the
+witnessing rectangle. This sum is bounded by $j\binom r2$ times the
+square of the uniform bound. Thus the number of pieces at each level
+is bounded independently of the finite space.
+
+Order the labels so the nested partitions are intervals, building
+through level $n$ on a space of size $n$ tending to infinity. Diagonal
+subsequence selection makes the endpoints and block values converge
+at every fixed level, padding with empty intervals when necessary.
+The block averages then converge in $L^1$ at each fixed level. The
+original kernels are consequently Cauchy in $\|\cdot\|_\square$.
+Their integrals against rectangle indicators converge, and uniform
+boundedness gives weak $L^2$ limits by density of finite linear
+combinations of such indicators and the representation of bounded
+linear functionals on $L^2$. The cut norm convergence to these limits
+follows by taking the limit on each rectangle in the Cauchy bound.
+This proves the compactness assertion.
+
+Apply it to the systems of Lemma~\ref{lem:bounded}. Denote the finite
+systems by $X_n,Y_n,Z_n$. Take simultaneous limits as follows, where
+multiplication and comparisons are entrywise:
+\[
+ X_n\to X,\quad Z_n\to Z,\quad X_nY_n\to A,\quad Z_nY_n\to B,
+ \qquad \one_{\{Y_n<q\}}\to U^q\quad(q\in\mathbb Q).
+\]
+The weak limits preserve linear equalities and inequalities, by testing
+against indicators. In particular $X,Z$ are balanced, $|Z|\le X\le1$,
+$d(X)\ge\lambda$, and $\sum_{i<j}\int A_{ij}=0$,
+$\sum_{i<j}\int B_{ij}=-1$. The $U^q$ are nondecreasing in $q$ with
+values in $[0,1]$, and are identically zero or one outside the bounded
+range on the appropriate side. All these properties are understood
+up to null sets. Define bounded functions
+\[
+ h_{ij}(a,b)=\inf\{q\in\mathbb Q:U^q_{ij}(a,b)>0\}.
+\]
+
+We claim that $h[\omega]\ge0$ for almost every word in $[0,1]^r$.
+For rationals $q_{ij}$ with $\sum q_{ij}<0$ the product of the
+corresponding finite indicator functions has zero integral by
+$Y_n[\omega]\ge0$. The integral converges to that of
+$\prod_{i<j} U^{q_{ij}}_{ij}(\omega_i,\omega_j)$. To see this, change
+one factor at a time. Fixing all variables except the two in that
+factor, the remaining product is a product of two functions of one
+variable with values in $[0,1]$, times a constant in $[0,1]$. The
+error is therefore bounded by the cut norm of the change, by writing
+each one-variable function as an integral of its level-set indicators.
+Hence the limiting product vanishes almost everywhere. If the claim
+failed, some rational choices as above would yield a positive product
+on a set of positive measure, by countability.
+
+For $\tau=0,1$ the finite kernels satisfy
+\[
+ (X_n+\tau Z_n)Y_n
+ \ge q(X_n+\tau Z_n)-2(C_r+|q|)\one_{\{Y_n<q\}}.
+\]
+Pass to weak limits for each rational $q$. At any point where
+$q<h_{ij}(a,b)$ the last limiting term is zero. Let $q$ increase to
+$h_{ij}(a,b)$ to obtain $A+\tau B\ge(X+\tau Z)h$ almost everywhere.
+Integration and linear interpolation in $\tau$ give
+\begin{equation}\label{eq:neg}
+ \langle X+\tau Z,h\rangle\le-\tau\qquad(0\le\tau\le1).
+\end{equation}
+In particular $\lambda<1$. Otherwise $X=1$ almost everywhere, so
+\eqref{eq:neg} at $\tau=0$ and $h[\omega]\ge0$ force
+$h[\omega]=0$ almost everywhere. Then $\langle Z,h\rangle=0$ by
+integrating this identity against the bounded signed function $g$
+from \eqref{eq:functional} constructed with $Z$ and with row integrals
+in place of row averages. This contradicts \eqref{eq:neg} at $\tau=1$.
+
+For $0\le\tau\le1$ let
+\[
+ B_\tau=\frac{X+\tau Z}{1+\tau}.
+\]
+We have obtained a fixed pair of bounded systems $X,Z$ such that
+$B_\tau$ is balanced in $[0,1]$, has minimum normalized degree at least
+$\lambda-2\tau$, and satisfies
+$\langle B_\tau,h\rangle\le-\tau/(1+\tau)$.
+
+\subsection{Stratified sampling and correction in mean}
+
+In each part sample one uniform point from each of the $m$ equal
+intervals of $[0,1]$, all points independently. Use the sampled values
+of $B_\tau$ as entries $b_{vw}$, and denote the original common row
+integral at the point for $v$ by $d_v$. For each $v$ let $e_v$ be
+the largest absolute difference between $d_v$ and one of its sampled
+row averages. Write
+\[
+ e=\max_i\frac1m\sum_{v\in V_i}e_v .
+\]
+There are numbers $\varepsilon_m=o(m^{-1/2})$ with
+$\E e\le\varepsilon_m$ uniformly for $\tau\in[0,1]$.
+Indeed, for a fixed kernel $J$ of $X$ or $Z$, let $J_m$ be its
+average in the second variable on each of the $m$ intervals. For
+almost every fixed first argument $x$, the sampled row average has the required
+mean and variance
+\[
+ \frac1m\int_0^1 |J(x,y)-J_m(x,y)|^2\,dy .
+\]
+Averaging over the first part and applying Cauchy--Schwarz bounds the
+expected mean absolute error by $m^{-1/2}\|J-J_m\|_2$. The norm tends
+to zero by approximation by continuous functions and the contraction
+property of averaging. This works for both orientations of every pair.
+Summing over this fixed finite list proves the assertion by the
+formula for $B_\tau$.
+
+We give a correction whose mean cost is at most a constant times
+$e$, regardless of the largest individual error. Put
+\[
+ c_0=(1+\lambda)/2,\qquad
+ \gamma=\min(c_0,1-c_0)>0,\qquad L_0=20/\gamma .
+\]
+Use $s_v=\max(0,1-L_0 e_v)$, $b=\min(1,L_0^2 e)$ and
+$\beta_v=1-(1-b)s_v$. Move the entries and the targets towards $c_0$
+by setting
+\[
+ b^0_{vw}=c_0+(1-b)s_vs_w(b_{vw}-c_0),\qquad
+ d_v^0=c_0+(1-b)s_v(d_v-c_0).
+\]
+The new entry has distance at least $\gamma\max(\beta_v,\beta_w)$
+from both boundaries of $[0,1]$. The error of a new row average
+relative to $d_v^0$ is at most
+\[
+ (1-b)s_v(e_v+L_0 e)
+ \le\frac{(1-b)(1-s_v)+b}{L_0}
+ =\frac{\beta_v}{L_0},
+\]
+using $s_ve_v\le(1-s_v)/L_0$ and $(1-b)L_0^2e\le b$.
+
+In every part the mean of $\beta_v$ is at most
+$b+(1-b)L_0e\le2b$. The part averages of $d_v^0$ consequently differ
+by at most $4b/L_0$, by comparing both to the mean of the intervening
+table. Raise each part's targets by a constant so that their averages
+all equal the largest of them. For a pair of parts let $r_v$ and
+$r_w$ be the resulting row and column errors, meaning target minus
+current average. They have a common mean $\bar r$ and satisfy
+$|r_v|\le5\beta_v/L_0$, $|r_w|\le5\beta_w/L_0$. Correct the entry by
+adding $r_v+r_w-\bar r$. This gives the desired margins. Its magnitude
+is at most $20\max(\beta_v,\beta_w)/L_0$, since
+$|\bar r|\le10b/L_0$ and $b\le\beta_v,\beta_w$. Thus the entries
+remain in $[0,1]$.
+
+Call the corrected system $B'$. It is balanced, with minimum normalized
+degree at least $\lambda-2\tau$ because $d_v\ge\lambda-2\tau$ and
+$c_0\ge\lambda$. The first change of an entry was at most
+$\beta_v+\beta_w$, and we have just bounded the second. As the mean
+of the $\beta_v$ in each part is at most $2L_0^2 e$, the mean absolute
+entry change in every table is at most $4(1+\gamma)L_0^2 e$.
+
+Denote the sampled values of $h$ by $h'$. Almost surely $h'$ has
+nonnegative sum on every sampled word, by absolute continuity and
+finiteness. Before correction the expected pairing of the sampled
+tables with $h'$ is exactly $\langle B_\tau,h\rangle$, by independence
+between parts and equal weights on the intervals. Since $h$ is
+bounded, we have
+\[
+ \E\langle B',h'\rangle
+ \le-\frac{\tau}{1+\tau}+O_r(\varepsilon_m).
+\]
+Take $\tau=\sqrt{\varepsilon_m/\sqrt m}+1/m$ for sufficiently large
+$m$. Then $\tau=o(m^{-1/2})$ and $\varepsilon_m=o(\tau)$, so the
+expectation is negative. Some outcome has a negative pairing and
+nonnegative word sums for $h'$. By \eqref{eq:extension} it cannot
+be representable. This gives $W_r(m)\ge\lambda-2\tau$, proving
+\eqref{eq:little}.
+
+Finally, for every fixed $R_0\ge3$, \eqref{eq:little} and
+Lemma~\ref{lem:integer} handle the finitely many $r\le R_0$.
+For $R_0<r\le m$ apply \eqref{eq:large-r} and the same rounding
+bound, and for $r>m$ use the supremum $1/m$. It follows that
+\[
+ \limsup_{m\to\infty}\sqrt m\,E(m)
+ \le 8000\sup_{r>R_0}K_r'.
+\]
+The right side tends to zero as $R_0$ increases, completing the proof.
+\hfill$\square$
+
+\end{document}
