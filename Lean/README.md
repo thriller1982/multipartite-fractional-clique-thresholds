@@ -112,6 +112,12 @@ and preservation of mass for the projection in the paper. Together with
 simplex into the fixed points of the projection on the simplex and
 give its exact formula on those fixed points.
 
+[FiniteHull](FiniteHull.lean), [Marginal](Marginal.lean),
+[Prices](Prices.lean) and [Cover](Cover.lean) prove the first geometric
+inclusion, including equality at the weighted threshold. The upper
+moment ratio then follows from a polynomial maximum estimate on the
+simplex, which remains to be proved.
+
 ## Remaining proof obligations
 
 The theorem Multipartite.Signs.twoRemaining is a conditional implication to the

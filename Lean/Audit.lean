@@ -51,6 +51,10 @@ import Flatten
 import Projection
 import Blocks
 import PairProjection
+import FiniteHull
+import Marginal
+import Prices
+import Cover
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -331,3 +335,18 @@ import PairProjection
 #print axioms Multipartite.Formula.projMix
 #print axioms Multipartite.Formula.flatFixed
 #print axioms Multipartite.Formula.flatOnSection
+#print axioms Multipartite.Formula.hullWeights
+#print axioms Multipartite.Formula.hullDual
+#print axioms Multipartite.Formula.pairConst
+#print axioms Multipartite.Formula.singleConst
+#print axioms Multipartite.Formula.twoSymm
+#print axioms Multipartite.Formula.twoAvg
+#print axioms Multipartite.Formula.pointNone
+#print axioms Multipartite.Formula.pointSome
+#print axioms Multipartite.Formula.pointMass
+#print axioms Multipartite.Formula.equalProj
+#print axioms Multipartite.Formula.witnessPrice
+#print axioms Multipartite.Formula.normalized
+#print axioms Multipartite.Formula.aboveW
+#print axioms Multipartite.Formula.cover
+#print axioms Multipartite.Formula.upperRatio
