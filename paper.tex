@@ -36,7 +36,7 @@ multipartite fractional clique thresholds}
 \usepackage{lmodern}
 \usepackage[hidelinks,pdfauthor={Qingyong Liu},pdftitle={An algebraic rate for uniform approximation of multipartite fractional clique thresholds}]{hyperref}
 \author{Qingyong Liu\\[2pt]\small\href{https://orcid.org/0009-0005-9968-512X}{ORCID 0009-0005-9968-512X}}
-\date{\small Preprint v1.0.0 \quad 28 December 2026}
+\date{\small Preprint v1.0.1 \quad 28 December 2026}
 \begin{document}
 \maketitle
 
@@ -1303,5 +1303,29 @@ bound, and for $r>m$ use the supremum $1/m$. It follows that
 \]
 The right side tends to zero as $R_0$ increases, completing the proof.
 \hfill$\square$
+
+\section*{Open problem}
+
+The bound $|E(m)-f(m)|=O(1/m)$ leaves open the order of $E(m)$
+itself. Since the range $r>m$ gives $E(m)\ge 1/m$, the following
+conjecture would give the sharp order of the uniform error.
+
+\medskip
+\noindent\textbf{Conjecture (Uniform bounded gap).}
+There is an absolute constant $C>0$ such that for all integers
+$r\ge3$ and $m\ge2$,
+\[
+ 0\le m\dr-A_r(m)\le C.
+\]
+Equivalently, for all integers $r\ge3$ and $n\ge m\ge2$,
+\[
+ A_r(m)\ge \frac{m}{n}A_r(n)-C.
+\]
+Indeed, the threshold definition gives
+$\dr=\limsup_{n\to\infty} A_r(n)/n$.
+Replacing every vertex by $s$ copies preserves failure of fractional
+decomposition, as shown above. Hence $A_r(sn)\ge sA_r(n)$, so every
+ratio $A_r(n)/n$ is at most the limsup. Thus
+$\dr=\sup_{n\ge m} A_r(n)/n$ for every $m$, which proves the equivalence.
 
 \end{document}
