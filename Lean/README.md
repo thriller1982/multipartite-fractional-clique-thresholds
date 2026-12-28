@@ -1,7 +1,8 @@
 # Partial Lean verification of the approximation paper
 
 This development uses Lean 4.37.0. CI checks the results listed in
-[Audit.lean](Audit.lean). The full rate theorem is still pending.
+[Audit.lean](Audit.lean). The two-sided comparison and additive error are proved unconditionally
+in Multipartite.comparison. The little-o assertion remains pending.
 
 - [Threshold](Threshold.lean) defines the graph parameters, the
   asymptotic threshold via its epsilon condition, and both conjecture
@@ -92,8 +93,7 @@ coefficient from the paper.
 
 [SquareRoot](SquareRoot.lean) gives the unconditional bound
 $\sqrt m E(m)\le 40960005$ for $m\ge64$. This is a big-O result.
-The two-sided comparison and additive error now depend only on the moment
-comparison. The little-o result depends only on the stratified sample.
+The little-o result still depends on the stratified sample.
 
 [Urn](Urn.lean), [Positive](Positive.lean) and [StrictMoment](StrictMoment.lean)
 prove full support and positivity of the polynomial moment functional by
@@ -116,7 +116,7 @@ give its exact formula on those fixed points.
 [Prices](Prices.lean) and [Cover](Cover.lean) prove the first geometric
 inclusion, including equality at the weighted threshold. The upper
 moment ratio then follows from a polynomial maximum estimate on the
-simplex, which remains to be proved.
+simplex.
 
 [Anchors](Anchors.lean) and [TargetsJ](TargetsJ.lean) construct a
 signed realization on the coordinate set J. [Cone](Cone.lean),
@@ -128,16 +128,19 @@ produce a separating functional with a quantitative margin.
 the powered witness belongs to the prescribed monomial family and
 give the exact degree bounds used in [MomentBound](MomentBound.lean).
 
-## Remaining proof obligations
 
-The theorem Multipartite.Signs.twoRemaining is a conditional implication to the
-full statement. RoundingBound and GrowingParts are proved. Two obligations remain.
+[SphereMean](SphereMean.lean) proves rotation invariance for spherical
+averages. [Coefficients](Coefficients.lean) and [SphereMoments](SphereMoments.lean)
+identify the polynomial moment with spherical averaging after squaring
+the coordinates. [Orthogonal](Orthogonal.lean), [Frame](Frame.lean),
+[Features](Features.lean) and [Substitute](Substitute.lean) establish
+the dimension estimate and the rotated polynomial expansion.
+[Maximum](Maximum.lean) proves the simplex maximum inequality, both
+moment ratios and the unconditional comparison with the explicit rate.
 
-| Hypothesis | Required result |
-| --- | --- |
-| Sample.Stratified | Produce samples via the limiting kernel and sampling argument |
-| Formula.MaxMoment | Bound point evaluations on the simplex by the square moment times the sphere dimension bound |
+## Remaining proof obligation
 
-Formula.ratiosOfMax reduces both ratio estimates to Formula.MaxMoment.
-Formula.comparisonsOfRatios supplies the positivity hypotheses of Formula.Comparisons.
-A successful CI run does not establish the outstanding hypotheses.
+Multipartite.lastStep derives the full statement from Sample.Stratified.
+Constructing the samples for fixed part count remains open in this
+formalization. CI checks this conditional implication separately from
+the unconditional comparison, lower bound and growing-parts estimate.

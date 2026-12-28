@@ -67,6 +67,14 @@ import Witness
 import PowersJ
 import DegreesJ
 import MomentBound
+import SphereMean
+import Coefficients
+import SphereMoments
+import Orthogonal
+import Frame
+import Features
+import Substitute
+import Maximum
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -406,3 +414,45 @@ import MomentBound
 #print axioms Multipartite.Formula.projectDegree
 #print axioms Multipartite.Formula.flattenDegree
 #print axioms Multipartite.Formula.ratiosOfMax
+#print axioms Multipartite.Formula.Ball.rotateContinuous
+#print axioms Multipartite.Formula.Ball.invariance
+#print axioms Multipartite.Formula.Ball.meanRot
+#print axioms Multipartite.Formula.Ball.meanSum
+#print axioms Multipartite.Formula.Ball.meanScale
+#print axioms Multipartite.Formula.Ball.meanConst
+#print axioms Multipartite.Formula.Ball.meanLe
+#print axioms Multipartite.Formula.Ball.dotMoment
+#print axioms Multipartite.Formula.Ball.twiceInj
+#print axioms Multipartite.Formula.Ball.asEval
+#print axioms Multipartite.Formula.Ball.evenEval
+#print axioms Multipartite.Formula.Ball.matchCoeff
+#print axioms Multipartite.Formula.Ball.oddFact
+#print axioms Multipartite.Formula.Ball.oddMult
+#print axioms Multipartite.Formula.Ball.monContinuous
+#print axioms Multipartite.Formula.Ball.innerMoment
+#print axioms Multipartite.Formula.Ball.monoProportional
+#print axioms Multipartite.Formula.Ball.sqSum
+#print axioms Multipartite.Formula.Ball.nextMono
+#print axioms Multipartite.Formula.Ball.momentMultiple
+#print axioms Multipartite.Formula.Ball.momentExact
+#print axioms Multipartite.Formula.Ball.polynomialMean
+#print axioms Multipartite.Formula.Ball.meanAdd
+#print axioms Multipartite.Formula.Ball.sqMean
+#print axioms Multipartite.Formula.Ball.meanStrict
+#print axioms Multipartite.Formula.Ball.perpContinuous
+#print axioms Multipartite.Formula.Ball.perpZero
+#print axioms Multipartite.Formula.Ball.pythagoras
+#print axioms Multipartite.Formula.Ball.scalar
+#print axioms Multipartite.Formula.Ball.frame
+#print axioms Multipartite.Formula.Ball.framePoint
+#print axioms Multipartite.Formula.Ball.featureCount
+#print axioms Multipartite.Formula.Ball.contained
+#print axioms Multipartite.Formula.Ball.featureExpansion
+#print axioms Multipartite.Formula.Ball.linCoordEval
+#print axioms Multipartite.Formula.Ball.substituteEval
+#print axioms Multipartite.Formula.Ball.substituteDegree
+#print axioms Multipartite.Formula.Ball.squareRootPoint
+#print axioms Multipartite.Formula.Ball.maxMoment
+#print axioms Multipartite.Formula.momentRatios
+#print axioms Multipartite.comparison
+#print axioms Multipartite.lastStep

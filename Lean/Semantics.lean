@@ -1,6 +1,6 @@
 module
 import SquareRoot
-import MomentBound
+import Maximum
 open Multipartite Filter
 open scoped Topology
 example : ∀ ε : ℝ, 0 < ε → ∃ R : ℕ, ∀ r m : ℕ, R < r → 3 ≤ r → r ≤ m → 64 ≤ m →
@@ -12,15 +12,15 @@ example : ∀ m : ℕ, 64 ≤ m →
   fun _ h => squareRootBound h
 example (hs : Sample.Stratified) :
     Tendsto (fun m : ℕ => Real.sqrt (m:ℝ) * E m) atTop (nhds 0) := uniformOnly hs
-example (hc : Formula.MaxMoment) :
+example :
     ∃ c C : ℝ,0 < c ∧ 0 < C ∧ ∀ m : ℕ,64 ≤ m →
       c*Formula.rate m ≤ E m ∧ E m ≤ C*Formula.rate m ∧ |E m-Formula.rate m| ≤ C/m :=
-  compareOnly (Formula.comparisonsOfRatios (Formula.ratiosOfMax hc))
-example (hs : Sample.Stratified) (hc : Formula.MaxMoment) :
+  comparison
+example (hs : Sample.Stratified) :
     (∃ c C : ℝ,0 < c ∧ 0 < C ∧ ∀ m : ℕ,64 ≤ m →
       c*Formula.rate m ≤ E m ∧ E m ≤ C*Formula.rate m ∧ |E m-Formula.rate m| ≤ C/m) ∧
     Tendsto (fun m : ℕ => Real.sqrt m * E m) atTop (nhds 0) ∧
-    ∀ m : ℕ,64 ≤ m → 1/(m:ℝ) ≤ E m := Signs.twoRemaining hs (Formula.comparisonsOfRatios (Formula.ratiosOfMax hc))
+    ∀ m : ℕ,64 ≤ m → 1/(m:ℝ) ≤ E m := lastStep hs
 
 open Multipartite.Formula Matrix
 example (r n : ℕ) (hr : 3 ≤ r) (hn : r ≤ n) (t : ℝ) :
