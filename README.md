@@ -22,6 +22,22 @@ For $m\ge 64$, an explicit algebraic expression $f(m)$ satisfies $E(m)=\Theta(f(
 
 The formula uses polynomial moments on finite word spaces. The matrices can be very large. The proof of the uniform little-o bound combines compactness, stratified sampling and a correction of the sampled margins.
 
+## Open Conjecture
+
+**Uniform bounded gap.** Does a single constant bound the gap between the finite extremal degree and the asymptotic prediction, regardless of the number or size of the parts?
+
+Consider $r$-partite graphs with $m$ vertices in each part. Require each vertex to have the same number of neighbours in every other part, and let the minimum of these degrees over all vertices be the minimum partite degree. A fractional $K_r$-decomposition assigns nonnegative weights to copies of $K_r$ so that the weights through each edge sum to one.
+
+Let $A_r(m)$ be the largest minimum partite degree among such graphs with no fractional $K_r$-decomposition, or zero if none exist. Write $\widehat{\delta}_{K_r}^{*}=\limsup_{n\to\infty} A_r(n)/n$.
+
+**Conjecture.** There is an absolute constant $C>0$ such that for all integers $r\ge 3$ and $m\ge 2$,
+
+$$
+0\le m\widehat{\delta}_{K_r}^{*}-A_r(m)\le C.
+$$
+
+A weaker version allows $C$ to depend on $r$ but still requires it to be independent of $m$.
+
 ## Citation
 
 Qingyong Liu (2026). *An algebraic rate for uniform approximation of multipartite fractional clique thresholds*. Version 1.0.0. Zenodo. [doi:10.5281/zenodo.25710772](https://doi.org/10.5281/zenodo.25710772)
