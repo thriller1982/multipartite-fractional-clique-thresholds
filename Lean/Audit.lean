@@ -79,6 +79,11 @@ import DrawMean
 import Cloud
 import RowBound
 import Families
+import Conditional
+import Missing
+import CliqueMask
+import DenseLift
+import StrictThreshold
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -483,3 +488,22 @@ import Families
 #print axioms Multipartite.Sample.Sampling.Cloud.chooseDraw
 #print axioms Multipartite.Sample.Sampling.stratifiedOfFamilies
 #print axioms Multipartite.Sample.Sampling.mainOfFamilies
+#print axioms Multipartite.Formula.tower
+#print axioms Multipartite.Formula.avLe
+#print axioms Multipartite.Formula.avConst
+#print axioms Multipartite.Formula.avSub
+#print axioms Multipartite.Formula.avBound
+#print axioms Multipartite.Formula.avPair
+#print axioms Multipartite.Formula.avProj
+#print axioms Multipartite.Formula.ampPos
+#print axioms Multipartite.Formula.projBound
+#print axioms Multipartite.Formula.atSupported
+#print axioms Multipartite.Formula.avRow
+#print axioms Multipartite.Formula.missingRow
+#print axioms Multipartite.Formula.missingPair
+#print axioms Multipartite.Formula.signedDensity
+#print axioms Multipartite.Formula.maskEstimate
+#print axioms Multipartite.Formula.maskZero
+#print axioms Multipartite.Formula.denseLift
+#print axioms Multipartite.Formula.approxDensity
+#print axioms Multipartite.Formula.strictThreshold

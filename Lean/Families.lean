@@ -1,6 +1,7 @@
 module
 public import RowBound
 public import Maximum
+public import StrictThreshold
 namespace Multipartite
 open Finset Filter Classical
 @[expose] public section
@@ -13,15 +14,15 @@ namespace Sample
 namespace Sampling
 open Formula Real
 
-def Families : Prop := ∀ r : ℕ,3 ≤ r → ∃ C : ℝ,0 ≤ C ∧ threshold r < 1 ∧
+def Families : Prop := ∀ r : ℕ,3 ≤ r → ∃ C : ℝ,0 ≤ C ∧
   ∀ δ : ℝ,0 < δ → ∀ᶠ m : ℕ in atTop,∀ τ : ℝ,0 ≤ τ → τ ≤ 1 →
     ∃ n : ℕ,0 < n ∧ ∃ A : Cloud r m n C (threshold r-2*τ),
       A.pairing ≤ -τ/(1+τ) ∧ ∀ i j,i ≠ j → A.energy i j ≤ δ^2
 
 theorem stratifiedOfFamilies (h : Families) : Stratified := by
   intro r hr
-  obtain ⟨C,hC,hl,hf⟩ := h r hr
-  refine ⟨C,hC,hl,fun η hη => ?_⟩
+  obtain ⟨C,hC,hf⟩ := h r hr
+  refine ⟨C,hC,strictThreshold hr,fun η hη => ?_⟩
   have hr' : 0 < (r:ℝ) := by exact_mod_cast (show 0 < r by omega)
   let δ := η/(r:ℝ)^2
   have hd : 0 < δ := by unfold δ;positivity

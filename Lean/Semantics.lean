@@ -55,3 +55,6 @@ example (m : ℕ) (hm : 64 ≤ m) : 1/(m:ℝ) ≤ E m :=
 example (h : Sample.Sampling.Families) :
     Tendsto (fun m : ℕ => Real.sqrt m * E m) atTop (nhds 0) :=
   (Sample.Sampling.mainOfFamilies h).2.1
+
+example (r : ℕ) (hr : 3 ≤ r) :
+    sInf {u : ℝ | Admissible r u} < 1 := Formula.strictThreshold hr

@@ -148,6 +148,12 @@ in [Families](Families.lean) derives Sample.Stratified from a supply
 of balanced finite populations with arbitrarily small within-stratum
 mean square variation.
 
+[StrictThreshold](StrictThreshold.lean) proves that the threshold is
+strictly below one for every fixed part count. The proof projects a
+signed correction to the clique indicator, bounds the mass removed
+on noncliques and applies the relative error contraction. This step
+does not require any hypothesis about sampling populations.
+
 ## Remaining proof obligation
 
 Multipartite.Sample.Sampling.mainOfFamilies derives the full statement
