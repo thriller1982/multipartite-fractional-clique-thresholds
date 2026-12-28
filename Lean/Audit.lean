@@ -21,6 +21,11 @@ import Boundary
 import Gram
 import Dimension
 import Quadratic
+import Mean
+import Shrink
+import Separation
+import Strata
+import DenseSample
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -137,3 +142,24 @@ import Quadratic
 #print axioms Multipartite.Formula.momentExpand
 #print axioms Multipartite.Formula.quadratic
 #print axioms Multipartite.Formula.traceOfComparisons
+#print axioms Multipartite.Sample.mono
+#print axioms Multipartite.Sample.const
+#print axioms Multipartite.Sample.sub
+#print axioms Multipartite.Sample.add
+#print axioms Multipartite.Sample.scale
+#print axioms Multipartite.Sample.absMean
+#print axioms Multipartite.Sample.commute
+#print axioms Multipartite.Sample.deviation
+#print axioms Multipartite.Sample.shift
+#print axioms Multipartite.Sample.balance
+#print axioms Multipartite.Sample.keepBounds
+#print axioms Multipartite.Sample.shrink
+#print axioms Multipartite.Sample.meanRepair
+#print axioms Multipartite.Sample.dualNonneg
+#print axioms Multipartite.Sample.valueChange
+#print axioms Multipartite.Sample.repairCertificate
+#print axioms Multipartite.Sample.fixedOfStrata
+#print axioms Multipartite.Sample.equalize
+#print axioms Multipartite.Sample.densePair
+#print axioms Multipartite.Sample.denseRestore
+#print axioms Multipartite.Sample.denseOutcome

@@ -63,6 +63,14 @@ by counting collisions in a weighted table with $r-1$ labels.
 [Quadratic](Quadratic.lean) identifies the two quadratic forms with polynomial
 square moments and derives TraceBounds from Formula.Comparisons.
 
+[Mean](Mean.lean) and [Shrink](Shrink.lean) prove the correction in mean,
+including the case of large errors. [Separation](Separation.lean) controls
+the change in a separating functional. [Strata](Strata.lean) derives
+FixedParts assuming the stratified sample exists. [DenseSample](DenseSample.lean)
+proves simultaneous restoration of the margins for dense samples with
+entry change bounded by $51\eta$ times the support table, followed by
+representability when the new minimum exceeds $W_r(m)$.
+
 ## Remaining proof obligations
 
 The theorem Multipartite.assemble is a conditional implication to the
@@ -70,7 +78,7 @@ full statement. RoundingBound is now proved. Three obligations remain.
 
 | Hypothesis | Required result |
 | --- | --- |
-| FixedParts | Improve the sampling error for each fixed part count |
+| FixedParts | Produce Sample.Stratified via the limiting kernel and sampling argument |
 | MiddleParts | Bound the scaled sampling error uniformly for growing part counts with $\varepsilon r<3\sqrt m$ |
 | TraceBounds | Prove positivity and comparison of the two polynomial square moments |
 

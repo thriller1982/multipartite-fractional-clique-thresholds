@@ -1,6 +1,6 @@
 name = "multipartite-approximation"
 version = "0.1.0"
-defaultTargets = ["Threshold", "Gap", "Tail", "Tables", "Moments", "Match", "Reduction", "Repair", "Splitting", "Targets", "Network", "Rounding", "Midpoints", "Obstruction", "Chain", "Scale", "Profile", "Palette", "Boundary", "Gram", "Dimension", "Quadratic"]
+defaultTargets = ["Threshold", "Gap", "Tail", "Tables", "Moments", "Match", "Reduction", "Repair", "Splitting", "Targets", "Network", "Rounding", "Midpoints", "Obstruction", "Chain", "Scale", "Profile", "Palette", "Boundary", "Gram", "Dimension", "Quadratic", "Mean", "Shrink", "Separation", "Strata", "DenseSample"]
 
 [[require]]
 name = "mathlib"
@@ -72,3 +72,18 @@ name = "Dimension"
 
 [[lean_lib]]
 name = "Quadratic"
+
+[[lean_lib]]
+name = "Mean"
+
+[[lean_lib]]
+name = "Shrink"
+
+[[lean_lib]]
+name = "Separation"
+
+[[lean_lib]]
+name = "Strata"
+
+[[lean_lib]]
+name = "DenseSample"
