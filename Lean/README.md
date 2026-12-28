@@ -24,7 +24,7 @@ python3 audit.py audit.log
 
 The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
-## Remaining proof obligations
+## Proof structure
 
 [Tables](Tables.lean) defines the weighted extremal function and proves
 the equivalence of representability and decomposition on binary tables.
@@ -46,14 +46,21 @@ $0\le W_r(n)-A_r(n)/n\le 33/n$ for $r\ge 3$ and $n\ge 64$.
 on pointwise accuracy of the profiles. The transition window contains
 at most one exceptional midpoint under those hypotheses.
 
-[Reduction](Reduction.lean) proves a conditional implication to the
+[Chain](Chain.lean) proves the cloning inequality and the upper bound
+$W_r(n)\le\widehat\delta^*_{K_r}$ for positive $n$ and $r\ge3$.
+[Scale](Scale.lean) proves the binomial and exponential estimates.
+[Profile](Profile.lean) derives profile accuracy from trace bounds.
+
+## Remaining proof obligations
+
+The theorem Multipartite.fromTrace is a conditional implication to the
 full statement. RoundingBound is now proved. Three obligations remain.
 
 | Hypothesis | Required result |
 | --- | --- |
 | FixedParts | Improve the sampling error for each fixed part count |
 | GrowingParts | Bound the scaled sampling error uniformly for large part counts |
-| MomentBound | Establish the matrix profile estimates used in the midpoint argument |
+| TraceBounds | Bound the trace of the inverse Gram matrix times H on both sides of the transition |
 
 Positive definiteness of the moment matrix also remains to be checked.
 A successful CI run does not establish the outstanding hypotheses.

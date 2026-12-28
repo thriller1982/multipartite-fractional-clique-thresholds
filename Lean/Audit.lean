@@ -13,6 +13,9 @@ import Network
 import Rounding
 import Midpoints
 import Obstruction
+import Chain
+import Scale
+import Profile
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -94,3 +97,16 @@ import Obstruction
 #print axioms Multipartite.witnessBad
 #print axioms Multipartite.baseline
 #print axioms Multipartite.rounding
+#print axioms Multipartite.cloneAvg
+#print axioms Multipartite.collapse
+#print axioms Multipartite.cloneW
+#print axioms Multipartite.W_le_threshold
+#print axioms Multipartite.remaining
+#print axioms Multipartite.Formula.sizes
+#print axioms Multipartite.Formula.qBounds
+#print axioms Multipartite.Formula.lBound
+#print axioms Multipartite.Formula.amplification
+#print axioms Multipartite.Formula.amplifyQ
+#print axioms Multipartite.traceProfile
+#print axioms Multipartite.profileFromTrace
+#print axioms Multipartite.fromTrace
