@@ -55,6 +55,9 @@ $W_r(n)\le\widehat\delta^*_{K_r}$ for positive $n$ and $r\ge3$.
 $\widehat\delta^*_{K_r}-W_r(m)\le 3/r$ for $3\le r\le m$.
 This handles $\varepsilon r\ge 3\sqrt m$ in the growing part count estimate.
 
+[Boundary](Boundary.lean) proves $1-1/(r+1)\le\widehat\delta^*_{K_r}$
+by counting collisions in a weighted table with $r-1$ labels.
+
 ## Remaining proof obligations
 
 The theorem Multipartite.assemble is a conditional implication to the

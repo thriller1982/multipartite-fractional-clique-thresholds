@@ -17,6 +17,7 @@ import Chain
 import Scale
 import Profile
 import Palette
+import Boundary
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -116,3 +117,5 @@ import Palette
 #print axioms Multipartite.paletteGap
 #print axioms Multipartite.growingOfMiddle
 #print axioms Multipartite.assemble
+#print axioms Multipartite.diagonalBad
+#print axioms Multipartite.thresholdLower
