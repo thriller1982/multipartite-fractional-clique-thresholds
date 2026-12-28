@@ -1,0 +1,17 @@
+"""Check the axiom reports printed by Audit.lean in the CI job."""
+from pathlib import Path
+import re
+import sys
+
+expected = set("""A_le le_A ratioBounds deflate inflateDegree A_inflate inflateRatio frequentBound admissible_iff ratio_le threshold_le threshold_one threshold_limsup threshold_tail gap_nonneg gap_le E_le scaledGap fixedConstant conjectureEquivalence conjectureRate complete_decomp A_strict colorDegree largeParts largeRatio tailUpper tailLower tailSupremum errorLower uniformUpper""".split())
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+log = Path(sys.argv[1]).read_text(encoding="utf-8")
+seen = set()
+for name, deps in re.findall(r"'Multipartite\.([\w.]+)' depends on axioms: \[([^\]]*)\]", log):
+    unexpected = {s.strip() for s in deps.split(",")} - allowed
+    if unexpected:
+        sys.exit(f"Unexpected dependencies for {name}: {unexpected}")
+    seen.add(name)
+if expected != seen:
+    sys.exit(f"Audit mismatch: {expected ^ seen}")
+print(f"Checked {len(seen)} lemma reports.")

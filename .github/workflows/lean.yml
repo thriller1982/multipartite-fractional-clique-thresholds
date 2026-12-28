@@ -1,0 +1,32 @@
+name: Lean proof components
+on:
+  push:
+    branches: [lean/verification]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: Lean
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          build: "true"
+      - name: Check toolchain and lemma dependencies
+        working-directory: Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean --version | grep -F "version 4.37.0,"
+          lake env lean -DwarningAsError=true Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
+          python3 audit.py "$RUNNER_TEMP/axioms.txt"
