@@ -169,12 +169,19 @@ a finite selection inequality with forbidden sets and pair penalties.
 It bounds the negative part of an edge price in terms of the incident
 weighted absolute row sums and the global weighted absolute sum.
 
+[BoundedPrices](BoundedPrices.lean) proves the pointwise price bound
+uniformly over all targets below the threshold for each fixed r.
+[Saturation](Saturation.lean) shows equality on each edge in the
+weighted norm estimate. This allows the perturbation itself to
+control row deviations via [LowerLink](LowerLink.lean) and
+[ConditionalLink](ConditionalLink.lean).
+
 ## Remaining proof obligation
 
 Multipartite.Sample.Sampling.mainOfFamilies derives the full statement
-from Sample.Sampling.Families. For fixed part count the existence of
-these populations with uniformly bounded dual prices and the required
-negative pairing has not been proved here. The direct route via
+from Sample.Sampling.Families. The missing step is to obtain
+arbitrarily small within-stratum variance while retaining balance,
+the uniform price bound and the negative pairing. The direct route via
 Sample.Stratified also remains available. The little-o assertion is
 conditional. The comparison, additive error, lower bound and growing-parts
 estimate are unconditional.

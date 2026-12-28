@@ -103,6 +103,11 @@ import RiskBound
 import LinkChoice
 import Anchored
 import NegativeEdge
+import Saturation
+import LowerLink
+import ConditionalLink
+import UniformRows
+import BoundedPrices
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -583,3 +588,15 @@ import NegativeEdge
 #print axioms Multipartite.Formula.twoPinned
 #print axioms Multipartite.Formula.tollLoad
 #print axioms Multipartite.Formula.negativeEdge
+#print axioms Multipartite.Formula.saturation
+#print axioms Multipartite.Formula.movedRow
+#print axioms Multipartite.Formula.priceSupport
+#print axioms Multipartite.Formula.zeroThrough
+#print axioms Multipartite.Formula.lowerLink
+#print axioms Multipartite.Formula.anchoredSum
+#print axioms Multipartite.Formula.conditionalBound
+#print axioms Multipartite.Formula.uniformRows
+#print axioms Multipartite.Formula.roomBelow
+#print axioms Multipartite.Formula.priceLower
+#print axioms Multipartite.Formula.priceUpper
+#print axioms Multipartite.Formula.boundedPrices

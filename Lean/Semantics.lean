@@ -3,6 +3,7 @@ import SquareRoot
 import Families
 import WitnessSample
 import NegativeEdge
+import BoundedPrices
 open Multipartite Filter
 open scoped Topology
 example : ∀ ε : ℝ, 0 < ε → ∃ R : ℕ, ∀ r m : ℕ, R < r → 3 ≤ r → r ≤ m → 64 ≤ m →
@@ -82,3 +83,19 @@ example (r n : ℕ) (hr : 3 ≤ r) (hn : 0 < n) (X : Table r n) (Y : Costs r n)
   apply negativeEdge hr hn X Y _ he he' hL hf i a j b h
   intro x
   simpa [wordPrice,incidence,Fintype.sum_prod_type,mul_ite,ite_and,priceOf] using hy x
+
+open Formula in
+example (r : ℕ) (hr : 3 ≤ r) :
+    ∃ C : ℝ,0 ≤ C ∧ ∀ p : ℝ,p < sInf {u : ℝ | Admissible r u} →
+      ∃ n : ℕ,0 < n ∧ ∃ (X : Table r n) (Y Z : Costs r n),
+        Regular X ∧ Representable X ∧ (∀ i a j b,0 < X.val i a j b) ∧
+        (∀ i a j,i ≠ j → p ≤ avg X i a j) ∧ Sample.feasible (priceOf Y) ∧
+        (∀ b,|Y b| ≤ C) ∧ (∀ b,|Z b| ≤ entry X b) ∧
+        (∀ i a j k (h : i ≠ j) (g : i ≠ k),
+          ∑ b,Z (indexOfEdge i a j b h) = ∑ b,Z (indexOfEdge i a k b g)) ∧
+        (∑ b,Y b*entry X b) = 0 ∧ (∑ b,Y b*Z b) = -(n:ℝ)^2 := by
+  obtain ⟨C,hC,h⟩ := boundedPrices hr
+  refine ⟨C,hC,fun p hp => ?_⟩
+  obtain ⟨n,hn,A,hb⟩ := h p hp
+  exact ⟨n,hn,A.X,A.Y,A.Z,A.regular,A.repr,A.pos,A.floor,validPrice A.valid,hb,
+    A.bounded,balancedDirection A,A.contact,A.perturbs⟩
