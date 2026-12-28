@@ -1,6 +1,7 @@
 module
 import SquareRoot
 import Families
+import WitnessSample
 open Multipartite Filter
 open scoped Topology
 example : ∀ ε : ℝ, 0 < ε → ∃ R : ℕ, ∀ r m : ℕ, R < r → 3 ≤ r → r ≤ m → 64 ≤ m →
@@ -58,3 +59,13 @@ example (h : Sample.Sampling.Families) :
 
 example (r : ℕ) (hr : 3 ≤ r) :
     sInf {u : ℝ | Admissible r u} < 1 := Formula.strictThreshold hr
+
+example (r : ℕ) (hr : 3 ≤ r) (p t : ℝ)
+    (hp : 0 ≤ p) (hl : p < sInf {u : ℝ | Admissible r u})
+    (ht : 0 ≤ t ∧ t ≤ 1) :
+    ∃ n : ℕ,0 < n ∧ ∃ (T : Table r n) (Y : Sample.Price r n),
+      (∀ i x j k,i ≠ j → i ≠ k → avg T i x j = avg T i x k) ∧
+      (∀ i x j,i ≠ j → p-2*t ≤ avg T i x j) ∧
+      (∀ a : Word r n,0 ≤ ∑ q : Formula.Pair r,Y q (a q.val.1) (a q.val.2)) ∧
+      Sample.value Y T = -t/(1+t) ∧ Sample.value (fun q x y => |Y q x y|) T ≤ 1 :=
+  Formula.negativeSample hr hp hl ht

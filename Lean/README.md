@@ -154,6 +154,15 @@ signed correction to the clique indicator, bounds the mass removed
 on noncliques and applies the relative error contraction. This step
 does not require any hypothesis about sampling populations.
 
+[Touching](Touching.lean) constructs positive representable tables
+arbitrarily close to the threshold with a nonzero supporting price.
+[NormalizedBoundary](NormalizedBoundary.lean) obtains a perturbation
+by minimizing weighted absolute cost and extending a functional by
+Hahn–Banach. [RowTest](RowTest.lean) proves the direction preserves
+row balance. [WitnessSample](WitnessSample.lean) proves the exact
+negative pairing after perturbation and bounds the total weighted
+absolute cost by one. This estimate concerns a sum over edges.
+
 ## Remaining proof obligation
 
 Multipartite.Sample.Sampling.mainOfFamilies derives the full statement

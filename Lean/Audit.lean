@@ -84,6 +84,14 @@ import Missing
 import CliqueMask
 import DenseLift
 import StrictThreshold
+import SupportPrice
+import Touching
+import PriceNorm
+import PriceDual
+import NormalizedBoundary
+import RowTest
+import Perturb
+import WitnessSample
 
 #print axioms Multipartite.A_le
 #print axioms Multipartite.le_A
@@ -507,3 +515,29 @@ import StrictThreshold
 #print axioms Multipartite.Formula.denseLift
 #print axioms Multipartite.Formula.approxDensity
 #print axioms Multipartite.Formula.strictThreshold
+#print axioms Multipartite.Formula.compactSection
+#print axioms Multipartite.Formula.normPrice
+#print axioms Multipartite.Formula.minimizingPrice
+#print axioms Multipartite.Formula.boundaryPrice
+#print axioms Multipartite.Formula.nearBoundary
+#print axioms Multipartite.Formula.expenseNonneg
+#print axioms Multipartite.Formula.expenseScale
+#print axioms Multipartite.Formula.expenseAdd
+#print axioms Multipartite.Formula.leastExpense
+#print axioms Multipartite.Formula.sumInvariant
+#print axioms Multipartite.Formula.priceExtension
+#print axioms Multipartite.Formula.priceDual
+#print axioms Multipartite.Formula.priceVector
+#print axioms Multipartite.Formula.normalizedBoundary
+#print axioms Multipartite.Formula.entryIndex
+#print axioms Multipartite.Formula.indexSwap
+#print axioms Multipartite.Formula.rowTestSum
+#print axioms Multipartite.Formula.rowTestPrice
+#print axioms Multipartite.Formula.balancedDirection
+#print axioms Multipartite.Formula.movedBounds
+#print axioms Multipartite.Formula.moveRegular
+#print axioms Multipartite.Formula.moveFloor
+#print axioms Multipartite.Formula.moveContact
+#print axioms Multipartite.Formula.validPrice
+#print axioms Multipartite.Formula.valuePrice
+#print axioms Multipartite.Formula.negativeSample
