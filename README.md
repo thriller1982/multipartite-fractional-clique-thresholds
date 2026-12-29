@@ -48,6 +48,8 @@ $$
 
 Thus $r=o(m)$ along any sequence on which the gap tends to infinity.
 
+**Historical context.** [Montgomery (2016, Conjecture 1.3)](https://arxiv.org/pdf/1603.01039#page=4) proposed $1-1/(r+1)$ as the threshold for fractional $K_r$-decompositions of balanced $r$-partite graphs. [Delcourt et al. (2025)](https://arxiv.org/abs/2508.20819) disproved this prediction for every $r\ge 4$. [Longbrake et al. (2026)](https://arxiv.org/abs/2611.08432) improved the general asymptotic upper bound. The uniform bounded gap conjecture asks how closely finite extremal degrees approximate the asymptotic threshold without assuming its exact value.
+
 ## Citation
 
 Qingyong Liu (2026). *An algebraic rate for uniform approximation of multipartite fractional clique thresholds*. Version 1.0.1. Zenodo. [doi:10.5281/zenodo.25716179](https://doi.org/10.5281/zenodo.25716179)
