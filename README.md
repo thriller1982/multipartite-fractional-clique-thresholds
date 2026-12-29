@@ -40,6 +40,14 @@ $$
 
 Equivalently, $0\le m\widehat{\delta}_{K_r}^{*}-A_r(m)\le C$ for all $r\ge 3$ and $m\ge 2$. The [last page of the paper](paper.pdf#page=19) proves the equivalence.
 
+**Corollary.** The $(r-1)$-colour construction gives $A_r(m)\ge m-\lceil m/(r-1)\rceil$, so
+
+$$
+0\le m\widehat{\delta}_{K_r}^{*}-A_r(m)\le \left\lceil\frac{m}{r-1}\right\rceil.
+$$
+
+Thus $r=o(m)$ along any sequence on which the gap tends to infinity.
+
 ## Citation
 
 Qingyong Liu (2026). *An algebraic rate for uniform approximation of multipartite fractional clique thresholds*. Version 1.0.1. Zenodo. [doi:10.5281/zenodo.25716179](https://doi.org/10.5281/zenodo.25716179)
